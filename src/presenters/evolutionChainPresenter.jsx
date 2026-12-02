@@ -20,7 +20,12 @@ export function EvolutionChainPresenter(props) {
     }
 
     if (!promiseState.data) {
-        return <p role="status">Loading evolution chain...</p>;
+        return (
+            <img 
+                src="https://tenor.com/sv/view/pikachu-pokemon-go-gif-22362761"
+                alt="Loading evolution chain..."
+            />
+        );
     }
 
     return <EvolutionChainView chain={promiseState.data} />;
