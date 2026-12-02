@@ -1,0 +1,28 @@
+import { EvolutionChainView } from "../views/evolutionChainView";
+
+/**
+ * Displays loading status, an error, or the Pokémon evolution chain.
+ * 
+ * @param {Object} props - The components properties.
+ * @param {Object} props.model - The reactive application model.
+ * @returns {import("vue").VNode} The content for the current promise state.
+ */
+
+export function EvolutionChainPresenter(props) {
+    const promiseState = props.model.evolutionChainPromiseState;
+
+    if (!promiseState.promise){
+        return <p>No data requested</p>;
+    }
+
+    if (promiseState.error) {
+        return <p role="alert">{String(promiseState.error)}</p>;
+    }
+
+    if (!promiseState.data) {
+        return <p role="status">Loading evolution chain...</p>;
+    }
+
+    return <EvolutionChainView chain={promiseState.data} />;
+
+}

@@ -4,14 +4,14 @@ import { createApp, reactive } from "vue";
 import { model } from "./pokemonModel.js";
 import { resolvePromise } from "./resolvePromiseModel.js";
 import { getEvolutionChainForPokemon } from "./pokemonService.js";
-import { MockPresenter } from "./presenters/mockPresenter.jsx";
+import { EvolutionChainPresenter } from "./presenters/evolutionChainPresenter.jsx";
 
 const reactiveModel = reactive(model);
 
-resolvePromise(getEvolutionChainForPokemon("eevee"), reactiveModel.evolutionChainPromiseState);
+resolvePromise(getEvolutionChainForPokemon("Eevee"), reactiveModel.evolutionChainPromiseState);
 
 function App() {
-    return <MockPresenter model={reactiveModel} />;
+    return <EvolutionChainPresenter model={reactiveModel} />;
 }
 
 createApp(App).mount("#root");
