@@ -25,7 +25,7 @@ To build and deploy the latest version of the application:
 
 ```bash
 npm run build
-firebase deploy --only hosting
+firebase deploy
 ```
 
 The deployed website will then be updated with the latest changes.
