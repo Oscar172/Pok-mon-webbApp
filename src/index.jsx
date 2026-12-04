@@ -8,7 +8,7 @@ import { EvolutionChainPresenter } from "./presenters/evolutionChainPresenter.js
 
 const reactiveModel = reactive(model);
 
-resolvePromise(getEvolutionChainForPokemon("Eevee"), reactiveModel.evolutionChainPromiseState);
+resolvePromise(getEvolutionChainForPokemon("bulbasaur"), reactiveModel.evolutionChainPromiseState);
 
 function App() {
     return <EvolutionChainPresenter model={reactiveModel} />;
