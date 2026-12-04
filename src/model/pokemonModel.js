@@ -7,12 +7,12 @@ import {getDailyPuzzle} from"../service/pokemonService.js"
 export const model = {
     evolutionChainPromiseState: {},
 
-    cards: [], /* Typ id, name, familyId, familySize */
-    flippedIds: [], /* id på vända kort */
-    matchedIds: [], /* id på kort som är lösta */
-    isBoardLocked: false, /* resolveTurn() låser upp */
-    gameStatus: "playing", /* typ "playing", "won", "lost" ... */
-    failedChecks: 0, /* vet ej hur denna ska räknas exakt */
+    cards: [],                  /* Typ id, name, familyId, familySize */
+    flippedIds: [],             /* id på vända kort */
+    matchedIds: [],             /* id på kort som är lösta */
+    isBoardLocked: false,       /* resolveTurn() låser upp */
+    gameStatus: "playing",      /* typ "playing", "won", "lost" ... */
+    failedChecks: 0,            /* vet ej hur denna ska räknas exakt */
 
     initialLives: 6, //antal liv vid starten av en spelomgång
     lives: 6, //antal återstående liv
@@ -24,14 +24,14 @@ export const model = {
         resolvePromise(promise, this.evolutionChainPromiseState);
     },
 
-    //avslutar turen genom att tömma valda kort och låsa upp spelplanen
+    /* avslutar turen genom att tömma valda kort och låsa upp spelplanen */
     resolveTurn() {
         this.flippedIds = [];
         this.isBoardLocked = false;
     },
 
-    //ger 100 poäng per matchat kort och drar av 50 per misstag
-    //poängen kan aldrig bli lägre än 0
+    /* ger 100 poäng per matchat kort och drar av 50 per misstag */
+    /* poängen kan aldrig bli lägre än 0 */
     calculateScore() {
         return Math.max(
             0,
@@ -39,8 +39,8 @@ export const model = {
         );
     },
 
-    //återställer spelomgångens framsteg och liv
-    //behåller nuvarande seed om ingen ny anges
+    /* återställer spelomgångens framsteg och liv */
+    /* behåller nuvarande seed om ingen ny anges */
     restartGame(newSeed = this.seed) {
         this.seed = newSeed;
         this.flippedIds = [];
@@ -51,7 +51,7 @@ export const model = {
         this.gameStatus = "playing";
     },
 
-    //samplar poäng och statistik och skickar dem till den angivna lagringsfunktionen (inte implementerad än!)
+    /* samplar poäng och statistik och skickar dem till den angivna lagringsfunktionen (inte implementerad än!) */
     async saveResult(persistResult) {
         const result = {
             seed: this.seed,
@@ -61,14 +61,13 @@ export const model = {
             lives: this.lives,
         };
 
-        //returnerar lagringsgfunktionens resultat och vidarebefordrar eventuella fel
+        /* returnerar lagringsgfunktionens resultat och vidarebefordrar eventuella fel */
         return persistResult(result);
     },
 
         flipCard(pokemonId) {
 
-        /* om gameStatus inte är playing ska det inte gå att spela
-           om isBoardLocked är true ska det inte gå att spela */
+        /* om gameStatus inte är playing ska det inte gå att spela om isBoardLocked är true ska det inte gå att spela */
         if (this.gameStatus !== "playing") {
             return;
         }
@@ -76,8 +75,7 @@ export const model = {
             return;
         }
 
-        /* om kortet redan är matchat ska det inte gå att vända
-           om kortet redan är flipped ska det inte gå att vända */
+        /* om kortet redan är matchat ska det inte gå att vända om kortet redan är flipped ska det inte gå att vända */
         if (this.matchedIds.includes(pokemonId)) {
             return;
         }
@@ -97,8 +95,7 @@ export const model = {
             return;
         }
 
-        /* kolla om kortet som vänds är i samma chain/familj som
-           andra kort som redan är vända */
+        /* kolla om kortet som vänds är i samma chain/familj som andra kort som redan är vända */
         const firstFlippedId = this.flippedIds[0];
 
         function isFirstFlippedCB(card) {
@@ -153,8 +150,7 @@ export const model = {
         /* filter returnerar en array med alla kort som matchar */
         const flippedCards = this.cards.filter(isFlippedCB);
 
-        /* är det en hel familj?
-            alla samma familj och rätt antal kort */
+        /* är det en hel familj? alla samma familj och rätt antal kort */
         const firstCard = flippedCards[0];
 
         function isSameFamilyCB(card) {
