@@ -40,7 +40,7 @@ Above is the description where in our project we are now.
 In our own project we want to create this game. You know the frameworks etc. from before. Right now we want to identify methods for our model that are needed but we want to write them ourselves. The data we want to identify on our own.
 
 **Contribution:**
-This gave us some initial structure for our Model in order to more quickly divide get started and also helped interpret the needed methods for creating something similar to our prototype.
+This gave us some initial structure for our Model in order to more quickly divide work, get started and also helped identify the needed methods for working towards creating our game.
 
 ### 3. XX
 **Prompt:**
