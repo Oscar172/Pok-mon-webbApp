@@ -38,8 +38,34 @@ export function getEvolutionChainForPokemon(idOrName) {
         });
 }
 
-/* combined fetching for the daily puzzle*/
-export function getDailyPuzzle(date, cardCount){
-    //seed as date
+/* Inställningar för respektive generation */
+function getGenerationConfig(generation) {
+    switch (generation) {
+        case 1:
+            return { generationId: 1,       // generationId: 1, vilken generation API:t ska hämta
+                            maxId: 151 };   // högsta pokemon-art-id:t för generationen, behövs egentligen inte då den redan hämtar alla pokemon för generation 2
 
+    /*  case 2: 
+            return { generationId: 2, maxId: 251 }; 
+        
+            Fler generationer läggs till som nya case här 
+        */
+
+        default:
+            throw new Error(
+                `Generation ${generation} is not supported. Coming soon!` //error för om man valt en generation som inte stöds
+            );
+    }
+}
+
+/* combined fetching for the daily puzzle*/
+export function getDailyPuzzle(date, cardCount, generation = 1){
+    const config = getGenerationConfig(generation);
+    
+    return fetchJson (`${BASE_URL}/generation/${config.generationId}/`)
+        .then(function gotGenerationACB(data) {
+            return data.pokemon_species;
+        });
+    //Använd config.maxId och config.chainIds i pusselhämtningen. 
+    //Använd date som seed.
 }
