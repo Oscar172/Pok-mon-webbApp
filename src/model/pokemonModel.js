@@ -1,4 +1,6 @@
+
 /* Reactive model */
+
 export const model = {
     evolutionChainPromiseState: {},
 
@@ -14,7 +16,7 @@ export const model = {
     //avslutar turen genom att tömma valda kort och låsa upp spelplanen
     resolveTurn() {
         this.flippedCards = [];
-        this.isBoardFrozen = false;
+        this.isBoardFrozen = false; //anger om spelaren får vända fler kort, true = nya kortval blockeras, false = spelaren får välja kort
     },
 
     //ger 100 poäng per matchat kort och drar av 50 per misstag
@@ -37,7 +39,7 @@ export const model = {
         this.isBoardFrozen = false;
     },
 
-    //samplar poäng och statistik och skickar dem till den angivna lagringsfunktionen
+    //samplar poäng och statistik och skickar dem till den angivna lagringsfunktionen (inte implementerad än!)
     async saveResult(persistResult) {
         const result = {
             seed: this.seed,
