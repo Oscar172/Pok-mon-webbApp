@@ -28,7 +28,7 @@ Copy the exact prompt. "...you only need to document the most useful prompts rat
 **Contribution:**
 [Describe how AI contributed]
 
-### 2. Lovable identifying methods for our Model
+### 2. Lovable identifying methods for our Model from Prototype
 **Prompt:**
 Decide what data and methods are going to be in the Model. This may change as the project grows, and then you'll have to commit to the Model, which everybody uses.
 
@@ -40,7 +40,7 @@ Above is the description where in our project we are now.
 In our own project we want to create this game. You know the frameworks etc. from before. Right now we want to identify methods for our model that are needed but we want to write them ourselves. The data we want to identify on our own.
 
 **Contribution:**
-This gave us some initial structure for our Model in order to more quickly divide get started and also helped interpret the needed methods for creating something similar to our prototype.
+This gave us some initial structure for our Model in order to more quickly divide work, get started and also helped identify the needed methods for working towards creating our game.
 
 ### 3. XX
 **Prompt:**
