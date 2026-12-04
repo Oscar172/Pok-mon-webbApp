@@ -27,7 +27,5 @@ export function EvolutionChainPresenter(props) {
             />
         );
     }
-
     return <EvolutionChainView chain={promiseState.data} />;
-
 }
