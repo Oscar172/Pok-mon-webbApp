@@ -37,3 +37,8 @@ export function getEvolutionChainForPokemon(idOrName) {
             return data.chain;
         });
 }
+
+export function getDailyPuzzle(date, cardCount){
+
+
+}
