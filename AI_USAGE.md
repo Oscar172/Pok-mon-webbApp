@@ -28,7 +28,7 @@ Copy the exact prompt. "...you only need to document the most useful prompts rat
 **Contribution:**
 [Describe how AI contributed]
 
-### 2. Lovable identifying methods for our Model
+### 2. Lovable identifying methods for our Model from Prototype
 **Prompt:**
 Decide what data and methods are going to be in the Model. This may change as the project grows, and then you'll have to commit to the Model, which everybody uses.
 

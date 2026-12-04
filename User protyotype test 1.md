@@ -7,12 +7,8 @@ Female, 23 years of age
 Pokemon knowledge is low, knows generation 1 well.
 
 The prototype process and user test were inspired by experiences from the course DH1622.
-
 Three prototypes were generated indiviudally using Lovable by prompting with the Project proposal, Grading Criteria and Notes from TA discussions.
-
-The user prototype test was performed by using the "think aloud" method on all three prototypes. After the "think aloud" moment was completed, the group asked follow up questions.
-
-The feedback was then summarized.
+The user prototype test was performed by using the "think aloud" method on all three prototypes. After the "think aloud" moment was completed, the group asked follow up questions. The feedback was then summarized.
 
 **Documentation:**
 The user test session was documented over Zoom by both video and audio. The Audio was then transcribed by TurboScribe.ai. It was also translated from Swedish to English. Full transcripts are provided below.

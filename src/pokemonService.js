@@ -38,7 +38,8 @@ export function getEvolutionChainForPokemon(idOrName) {
         });
 }
 
+/* combined fetching for the daily puzzle*/
 export function getDailyPuzzle(date, cardCount){
-
+    //seed as date
 
 }
