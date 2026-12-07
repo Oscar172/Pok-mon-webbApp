@@ -7,7 +7,7 @@
 
 ## Responsibility
 
-AI use for User prototype and associated work with that are described in that document.
+AI use for User prototype test documentation and associated work with that are described in each of those documents.
 
 All AI-generated code was reviewed, tested and adapted by the project members to ensure compliance with the course requirements.
 *Add to this before handing in mid-project review if we missed something*
@@ -41,6 +41,18 @@ In our own project we want to create this game. You know the frameworks etc. fro
 
 **Contribution:**
 This gave us some initial structure for our Model in order to more quickly divide work, get started and also helped identify the needed methods for working towards creating our game.
+
+For example: 
+    loadDailyPuzzle(date, seed?)
+    flipCard(pokemonId)
+    checkGroup()
+    resolveTurn()
+    calculateScore()
+    restartGame(newSeed?)
+    saveResult()
+
+The prompt was run again after User Prototype test 2, in order to identify needed changes. For example, removing checkGroup().
+
 
 ### 3. XX
 **Prompt:**

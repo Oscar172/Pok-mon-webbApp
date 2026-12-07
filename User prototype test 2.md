@@ -2,10 +2,12 @@
 
 ## User prototype test #1 2026-12-4
 **User description:**
-Male, 30 years old. Pokemon fan with wide knowledge, also a web developer.
+Male, 30 years old. 
+Pokemon fan with wide knowledge, also a web developer.
 
 **Documentation:**
-The user test session was performed over zoom and documented in text.
+The user test session was performed in swedish over zoom and documented in text.
+The resulting swedish text was translated into english by using AI, Gemini Hydrogen.
 
 ## User test
 **Difficulty:**
