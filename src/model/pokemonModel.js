@@ -75,7 +75,7 @@ export const model = {
 
     flipCard(pokemonId) {
 
-        /* om gameStatus inte är playing ska det inte gå att spela om isBoardLocked är true ska det inte gå att spela */
+        /* it should not be possible to play if gameStatus is not playing or if isBoardLocked is true */
         if (this.gameStatus !== "playing") {
             return;
         }
@@ -83,7 +83,7 @@ export const model = {
             return;
         }
 
-        /* om kortet redan är matchat ska det inte gå att vända om kortet redan är flipped ska det inte gå att vända */
+        /* a card that is already matched or already flipped cannot be flipped */
         if (this.matchedIds.includes(pokemonId)) {
             return;
         }
@@ -97,13 +97,13 @@ export const model = {
             );
         }
 
-        /* find returnerar första kortet som matchar */
+        /* find returns the first card that matches */
         const clickedCard = this.cards.find(isClickedCardCB);
         if (!clickedCard) {
             return;
         }
 
-        /* kolla om kortet som vänds är i samma chain/familj som andra kort som redan är vända */
+        /* check if the flipped card is in the same chain/family as the cards that are already flipped */
         const firstFlippedId = this.flippedIds[0];
 
         function isFirstFlippedCB(card) {
@@ -112,17 +112,17 @@ export const model = {
             );
         }
 
-        /* find returnerar första kortet som matchar */
+        /* find returns the first card that matches */
         const firstFlippedCard = this.cards.find(isFirstFlippedCB);
 
         const isMismatch = 
             firstFlippedCard !== undefined &&
             firstFlippedCard.familyId !== clickedCard.familyId;
 
-        /* uppdatera state */
+        /* update state */
         this.flippedIds = [...this.flippedIds, pokemonId];
 
-        /* Fel familj */
+        /* Wrong family */
         if (isMismatch) {
             this.isBoardLocked = true;
             this.lives = this.lives - 1;
@@ -133,7 +133,7 @@ export const model = {
             return;
         }
 
-        /* Rätt familj, kolla om familj är komplett */
+        /* Right family, check if the family is complete */
         const isFamilyComplete = this.flippedIds.length === clickedCard.familySize;
 
         if (isFamilyComplete) {
@@ -145,11 +145,11 @@ export const model = {
             }
         }
 
-        /* Rätt familj men det är fler kort kvar, inget händer */
+        /* Right family but there are more cards left to match, nothing happens */
     },
 
-    /* samlar infon i nuvarande omgång i ett objekt så att den kan sparas i savedGames
-       om spelaren byter svårighetsgrad under en omgång */
+    /* collects the information of the current game in an object so that it can be saved
+       in savedGames if the player switches difficulty during a game */
     getCurrentGame() {
         return {
             seed: this.seed,
@@ -162,7 +162,7 @@ export const model = {
         };
     },
 
-    /* läser in en sparad omgång så att spelaren kan fortsätta från där den var*/
+    /* loads a saved game so that the player can continue from where they left off */
     loadGame(game) {
         this.seed = game.seed;
         this.cards = game.cards;
@@ -174,21 +174,46 @@ export const model = {
         this.isBoardLocked = false;
     },
 
-    /* om spelaren byter svårighetsgrad sparas nuvarande omgång så att spelaren kan 
-       gå tillbaka till vilken svårighetsgrad som helst utan att vara färdig med en omgång */
+    /* checks if there is a started game that is not finished for a difficulty,
+       can be used by the view to show "Continue" instead of "Start the challenge" */
+    hasSavedGame(difficulty) {
+        let game;
+
+        /* the chosen difficulty is in the model, the others are in savedGames */
+        if (difficulty === this.difficulty) {
+            game = this.getCurrentGame();
+        } else {
+            game = this.savedGames[difficulty];
+        }
+
+        /* no game has been played for this difficulty */
+        if (!game) {
+            return false;
+        }
+
+        /* the player has done something in this game */
+        const hasProgress = 
+            game.matchedIds.length > 0 ||
+            game.failedChecks > 0;
+
+        /* the game can only be continued if it is not finished */
+        return hasProgress && game.gameStatus === "playing";
+    },
+
+    /* if the player switches difficulty the current game is saved so that the player can
+       go back to any difficulty without having finished a game */
     chooseDifficulty(difficulty) {
-        /* "normal" och "expert" är det enda tillåtna alternativen 
-           behövs denna dock nu när jag tänker efter, kan det ens bli något annat?*/
+        /* protects against invalid values from the view, e.g. "Normal" or "hard" */
         if (!(difficulty in DIFFICULTIES)) {
             return;
         }
 
-        /* om spelaren inte byter så gör vi inget */
+        /* if the player does not switch we do nothing */
         if (difficulty === this.difficulty) {
             return;
         }
 
-        /* spara den nuvarande omgången under rätt svårighetsgrad */
+        /* save the current game under the right difficulty */
         this.savedGames = {
             ...this.savedGames,
             [this.difficulty]: this.getCurrentGame(),
@@ -196,13 +221,13 @@ export const model = {
         
         this.difficulty = difficulty;
 
-        /* om en sparad omgång finns för denna svårighetsgrad ska vi ladda in den omgången */
+        /* if there is a saved game for this difficulty we load that game */
         const savedGame = this.savedGames[difficulty];
 
         if (savedGame) {
             this.loadGame(savedGame);
         } else {
-            /* om det inte finns en sparad omgång så startas en ny */
+            /* if there is no saved game a new one is started */
             this.cards = [];
             this.restartGame(null);
         }
