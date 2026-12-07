@@ -18,11 +18,20 @@ export function HomePageView(props) {
             : "px-4 py-2 rounded bg-gray-200";
     }
 
+    function difficultyStyle(level) {
+        if (props.difficulty === level) {
+            return { ...buttonStyle, backgroundColor: "#d99b14", color: "white" };
+        }
+        return buttonStyle;
+    }
+
+    const buttonStyle = { fontSize: "20px", padding: "12px 28px" };
+
     return (
-        <div>
-            <div>
-                <button class={difficultyClass("normal")} onClick={onNormalClickedACB}>Normal</button>
-                <button class={difficultyClass("expert")} onClick={onExpertClickedACB}>Expert</button>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "12px", minHeight: "100vh" }}>
+            <div style={{ display: "flex", gap: "12px" }}>
+                <button style={difficultyStyle("normal")} class={difficultyClass("normal")} onClick={onNormalClickedACB}>Normal</button>
+                <button style={difficultyStyle("expert")} class={difficultyClass("expert")} onClick={onExpertClickedACB}>Expert</button>
             </div>
             <button onClick={onStartClickedACB}>
                 {props.hasStarted ? "Continue" : "Start Challenge"}
