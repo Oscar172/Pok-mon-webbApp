@@ -2,7 +2,12 @@
 /* Reactive model */
 
 import {resolvePromise} from "./resolvePromiseModel.js";
-import {getDailyPuzzle} from"../service/pokemonService.js"
+import {getDailyPuzzle} from "../service/pokemonService.js"
+
+export const DIFFICULTIES = {
+    normal: {cards: 9, bonus: 100},
+    expert: {cards: 12, bonus: 300},
+};
 
 export const model = {
     evolutionChainPromiseState: {},
@@ -12,11 +17,14 @@ export const model = {
     matchedIds: [],             /* id på kort som är lösta */
     isBoardLocked: false,       /* resolveTurn() låser upp */
     gameStatus: "playing",      /* typ "playing", "won", "lost" ... */
-    failedChecks: 0,            /* vet ej hur denna ska räknas exakt */
+    failedChecks: 0,            /* antal felaktiga flips*/
 
     initialLives: 6, //antal liv vid starten av en spelomgång
     lives: 6, //antal återstående liv
     seed: null, //värdet som används för att skapa ett "spel"
+
+    difficulty: "normal", /* vald svårighetsgrad normal/expert */
+    savedGames: {}, /* sparade omgångar per svårighetsgrad */
 
     /* Load daily puzzle */
     loadDailyPuzzle(date, cardCount) {
@@ -65,7 +73,7 @@ export const model = {
         return persistResult(result);
     },
 
-        flipCard(pokemonId) {
+    flipCard(pokemonId) {
 
         /* om gameStatus inte är playing ska det inte gå att spela om isBoardLocked är true ska det inte gå att spela */
         if (this.gameStatus !== "playing") {
@@ -114,6 +122,7 @@ export const model = {
         /* uppdatera state */
         this.flippedIds = [...this.flippedIds, pokemonId];
 
+        /* Fel familj */
         if (isMismatch) {
             this.isBoardLocked = true;
             this.lives = this.lives - 1;
@@ -121,63 +130,81 @@ export const model = {
             if (this.lives <= 0) {
                 this.gameStatus = "lost";
             }
-        }
-    },
-
-    checkGroup() {
-        /* om gameStatus inte är playing ska det inte gå att checka om brädet är låst har missen redan räknats i flipCard */
-        if (this.gameStatus !== "playing") {
-            return;
-        }
-        if (this.isBoardLocked) {
             return;
         }
 
-        /* minst ett kort måste vara vänt */
-        if (this.flippedIds.length === 0) {
-            return;
-        }
+        /* Rätt familj, kolla om familj är komplett */
+        const isFamilyComplete = this.flippedIds.length === clickedCard.familySize;
 
-        /* hämta korten som är vända */
-        const flippedIds = this.flippedIds;
-
-        function isFlippedCB(card) {
-            return (
-                flippedIds.includes(card.id)
-            );
-        }
-
-        /* filter returnerar en array med alla kort som matchar */
-        const flippedCards = this.cards.filter(isFlippedCB);
-
-        /* är det en hel familj? alla samma familj och rätt antal kort */
-        const firstCard = flippedCards[0];
-
-        function isSameFamilyCB(card) {
-            return (
-                card.familyId === firstCard.familyId
-            );
-        }
-        const isCompleteFamily =
-            flippedCards.every(isSameFamilyCB) &&
-            flippedCards.length === firstCard.familySize;
-
-        /* uppdatera state */
-        if (isCompleteFamily) {
+        if (isFamilyComplete) {
             this.matchedIds = [...this.matchedIds, ...this.flippedIds];
             this.flippedIds = [];
 
             if (this.matchedIds.length === this.cards.length) {
                 this.gameStatus = "won";
             }
-        } else {
-            this.failedChecks = this.failedChecks + 1;
-            this.lives = this.lives - 1;
-            this.isBoardLocked = true; /* resolveTurn() vänder tillbaka korten */
-
-            if (this.lives <= 0) {
-                this.gameStatus = "lost";
-            }
         }
-    }
+
+        /* Rätt familj men det är fler kort kvar, inget händer */
+    },
+
+    /* samlar infon i nuvarande omgång i ett objekt så att den kan sparas i savedGames
+       om spelaren byter svårighetsgrad under en omgång */
+    getCurrentGame() {
+        return {
+            seed: this.seed,
+            cards: this.cards,
+            flippedIds: [],
+            matchedIds: this.matchedIds,
+            failedChecks: this.failedChecks,
+            lives: this.lives,
+            gameStatus: this.gameStatus,
+        };
+    },
+
+    /* läser in en sparad omgång så att spelaren kan fortsätta från där den var*/
+    loadGame(game) {
+        this.seed = game.seed;
+        this.cards = game.cards;
+        this.flippedIds = game.flippedIds;
+        this.matchedIds = game.matchedIds;
+        this.failedChecks = game.failedChecks;
+        this.lives = game.lives;
+        this.gameStatus = game.gameStatus;
+        this.isBoardLocked = false;
+    },
+
+    /* om spelaren byter svårighetsgrad sparas nuvarande omgång så att spelaren kan 
+       gå tillbaka till vilken svårighetsgrad som helst utan att vara färdig med en omgång */
+    chooseDifficulty(difficulty) {
+        /* "normal" och "expert" är det enda tillåtna alternativen 
+           behövs denna dock nu när jag tänker efter, kan det ens bli något annat?*/
+        if (!(difficulty in DIFFICULTIES)) {
+            return;
+        }
+
+        /* om spelaren inte byter så gör vi inget */
+        if (difficulty === this.difficulty) {
+            return;
+        }
+
+        /* spara den nuvarande omgången under rätt svårighetsgrad */
+        this.savedGames = {
+            ...this.savedGames,
+            [this.difficulty]: this.getCurrentGame(),
+        };
+        
+        this.difficulty = difficulty;
+
+        /* om en sparad omgång finns för denna svårighetsgrad ska vi ladda in den omgången */
+        const savedGame = this.savedGames[difficulty];
+
+        if (savedGame) {
+            this.loadGame(savedGame);
+        } else {
+            /* om det inte finns en sparad omgång så startas en ny */
+            this.cards = [];
+            this.restartGame(null);
+        }
+    },
 };
