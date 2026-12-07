@@ -13,6 +13,9 @@ export const model = {
     isBoardLocked: false,       /* resolveTurn() låser upp */
     gameStatus: "playing",      /* typ "playing", "won", "lost" ... */
     failedChecks: 0,            /* vet ej hur denna ska räknas exakt */
+    // mismatch: false,
+    // submitted: false,
+    // mismatchTimeoutId: null,
 
     initialLives: 6, //antal liv vid starten av en spelomgång
     lives: 6, //antal återstående liv
@@ -26,13 +29,43 @@ export const model = {
 
     /* avslutar turen genom att tömma valda kort och låsa upp spelplanen */
     resolveTurn() {
+        // clearTimeout(this.mismatchTimeoutId);
+        // this.mismatchTimeoutId = null;
         this.flippedIds = [];
+        // this.mismatch = false;
         this.isBoardLocked = false;
+
+        // if (this.failedChecks >= 6) {
+        //     this.submitted = true;
+        //     this.gameStatus = "lost";
+        // }
     },
+
+    /* räknar missen direkt och låter korten ligga kvar i en sekund */
+    // resolveMismatch() {
+    //     if (this.gameStatus !== "playing" || this.mismatch) {
+    //         return;
+    //     }
+    //
+    //     this.mismatch = true;
+    //     this.isBoardLocked = true;
+    //     this.failedChecks = this.failedChecks + 1;
+    //     this.lives = Math.max(0, this.lives - 1);
+    //     this.mismatchTimeoutId = setTimeout(() => this.resolveTurn(), 1000);
+    // },
 
     /* ger 100 poäng per matchat kort och drar av 50 per misstag */
     /* poängen kan aldrig bli lägre än 0 */
     calculateScore() {
+        // 100 poäng per matchat kort, utan poängavdrag vid misstag.
+        // Bonus endast för ett helt löst bräde: Normal (9 kort) / Expert (12 kort).
+        // const basePoints = this.matchedIds.length * 100;
+        // const isBoardSolved = this.cards.length > 0 &&
+        //     this.cards.every(card => this.matchedIds.includes(card.id));
+        // const finishBonus = this.cards.length === 12 ? 300 : 100;
+        //
+        // return basePoints + (isBoardSolved ? finishBonus : 0);
+
         return Math.max(
             0,
             this.matchedIds.length * 100 - this.failedChecks * 50
@@ -42,10 +75,14 @@ export const model = {
     /* återställer spelomgångens framsteg och liv */
     /* behåller nuvarande seed om ingen ny anges */
     restartGame(newSeed = this.seed) {
+        // clearTimeout(this.mismatchTimeoutId);
+        // this.mismatchTimeoutId = null;
         this.seed = newSeed;
         this.flippedIds = [];
         this.matchedIds = [];
         this.failedChecks = 0;
+        // this.mismatch = false;
+        // this.submitted = false;
         this.lives = this.initialLives;
         this.isBoardLocked = false;
         this.gameStatus = "playing";
@@ -115,6 +152,7 @@ export const model = {
         this.flippedIds = [...this.flippedIds, pokemonId];
 
         if (isMismatch) {
+            // this.resolveMismatch();
             this.isBoardLocked = true;
             this.lives = this.lives - 1;
             this.failedChecks = this.failedChecks + 1;
@@ -168,9 +206,11 @@ export const model = {
             this.flippedIds = [];
 
             if (this.matchedIds.length === this.cards.length) {
+                // this.submitted = true;
                 this.gameStatus = "won";
             }
         } else {
+            // this.resolveMismatch();
             this.failedChecks = this.failedChecks + 1;
             this.lives = this.lives - 1;
             this.isBoardLocked = true; /* resolveTurn() vänder tillbaka korten */
