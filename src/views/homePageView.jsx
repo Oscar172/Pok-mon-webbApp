@@ -30,11 +30,11 @@ export function HomePageView(props) {
     return (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "12px", minHeight: "100vh" }}>
             <div style={{ display: "flex", gap: "12px" }}>
-                <button style={difficultyStyle("normal")} class={difficultyClass("normal")} onClick={onNormalClickedACB}>Normal</button>
-                <button style={difficultyStyle("expert")} class={difficultyClass("expert")} onClick={onExpertClickedACB}>Expert</button>
+                <button style={difficultyStyle("normal")} class={difficultyClass("normal")} onClick={onNormalClickedACB}>NORMAL</button>
+                <button style={difficultyStyle("expert")} class={difficultyClass("expert")} onClick={onExpertClickedACB}>EXPERT</button>
             </div>
             <button onClick={onStartClickedACB}>
-                {props.hasStarted ? "Continue" : "Start Challenge"}
+                {props.hasStarted ? "CONTINUE" : "START THE CHALLANGE"}
             </button>
         </div>
     );
