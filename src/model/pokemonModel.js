@@ -175,7 +175,8 @@ export const model = {
     },
 
     /* checks if there is a started game that is not finished for a difficulty,
-       can be used by the view to show "Continue" instead of "Start the challenge" */
+       can be used by the presenter to show "Continue" instead of "Start the challenge"
+       in the view */
     hasSavedGame(difficulty) {
         let game;
 
@@ -203,7 +204,7 @@ export const model = {
     /* if the player switches difficulty the current game is saved so that the player can
        go back to any difficulty without having finished a game */
     chooseDifficulty(difficulty) {
-        /* protects against invalid values from the view, e.g. "Normal" or "hard" */
+        /* protects against invalid values from the view, e.g. "Normal" or "Expert" */
         if (!(difficulty in DIFFICULTIES)) {
             return;
         }
