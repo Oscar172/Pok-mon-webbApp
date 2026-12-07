@@ -28,7 +28,7 @@ Copy the exact prompt. "...you only need to document the most useful prompts rat
 **Contribution:**
 [Describe how AI contributed]
 
-### 2. Lovable identifying methods for our Model from Prototype
+### 2. Lovable, identifying methods for our Model from Prototype
 **Prompt:**
 Decide what data and methods are going to be in the Model. This may change as the project grows, and then you'll have to commit to the Model, which everybody uses.
 
@@ -52,6 +52,40 @@ For example:
     saveResult()
 
 The prompt was run again after User Prototype test 2, in order to identify needed changes. For example, removing checkGroup().
+
+### 3. Gemini, creating seed for daily memorymap
+**Prompt:**
+Implement deterministic daily puzzle seeding using ${date}-${difficulty} (with an optional devSeed override) so everyone gets the exact same board per date and mode, while keeping Normal and Expert distinct.
+
+Convert the seed string into a numeric value to drive a simple, stateless pseudo-random generator, ensuring unpredictable shuffling across both the candidate Pokémon pool (preventing sequential Pokédex clustering) and the final board layout while keeping the logic straightforward and maintainable.
+
+**Contribution:**
+By getting examples from Gemini it helped to create the seeding structure for the daily puzzle game.
+
+
+### 3. Loavable, Feedback on View architecture
+**Prompt:**
+topbar View (headerView)
+HomePageView (startPage)
+GameView(
+-	NormalView
+-	ExpertView)
+suspenseView (loadingView) (ev pokemonboll)
+
+(leaderboard View)
+		Leaderboard
+            DAILY
+            ALL-TIME
+            Top 10
+(authenticationView)
+
+We thought about building these views first
+
+**Contribution:**
+In the prompt are the initial views that the group identified needed to be built, with the later views in round brackets (). Lovable recommended to combine NormalView and ExpertView into just one GameView where the gridsize can be changed depending on the card amount.
+
+Lovable also suggested which props migth suit each views.
+
 
 
 ### 3. XX
