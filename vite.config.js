@@ -1,17 +1,17 @@
-import { defineConfig } from 'vite';
-import vueJsxPlugin from '@vitejs/plugin-vue-jsx';
-import vuePlugin from '@vitejs/plugin-vue';
+import { defineConfig } from "vite";
+import vueJsxPlugin from "@vitejs/plugin-vue-jsx";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
     plugins: [
         vueJsxPlugin(),
-       //  vuePlugin(),      for .vue files
+        tailwindcss(),
     ],
     server: {
         port: 8080,
     },
     build: {
         sourcemap: true,
-        minify: false
-    }
+        minify: false,
+    },
 });
