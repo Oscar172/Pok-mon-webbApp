@@ -50,7 +50,7 @@ Streaks make people want to come back the next day. A leaderboard for the player
 ## Tested prototype
 https://daily-branching-pokemon.lovable.app/
 ## Resulting prototype
-
+https://pokedex-evolution-daily.lovable.app
 
 ### Resulting creative changes
 
