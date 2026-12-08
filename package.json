@@ -1,18 +1,23 @@
 {
     "type": "module",
     "scripts": {
+        "test": "node --test",
         "dev": "vite",
         "build": "vite build",
         "serve": "vite preview"
     },
     "devDependencies": {
-        "vite": "latest",
+        "@tailwindcss/vite": "^4.3.5",
+        "@vitejs/plugin-vue": "latest",
         "@vitejs/plugin-vue-jsx": "latest",
-        "@vitejs/plugin-vue": "latest"
+        "tailwindcss": "^4.3.5",
+        "vite": "latest"
     },
     "dependencies": {
+        "@primeuix/themes": "^3.1.1",
         "firebase": "latest",
-        "vue-router": "latest",
-        "vue": "latest"
+        "primevue": "^4.5.5",
+        "vue": "latest",
+        "vue-router": "latest"
     }
 }

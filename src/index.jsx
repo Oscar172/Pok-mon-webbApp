@@ -7,6 +7,11 @@ import { getEvolutionChainForPokemon } from "./service/pokemonService.js";
 import { EvolutionChainPresenter } from "./presenters/evolutionChainPresenter.jsx";
 import { HomePagePresenter } from "./presenters/homePagePresenter.jsx";
 
+import "./style.css";
+import PrimeVue from "primevue/config";
+import Aura from "@primeuix/themes/aura";
+import { HeaderView } from "./views/HeaderView.jsx";
+
 const reactiveModel = reactive(model);
 
 resolvePromise(getEvolutionChainForPokemon("bulbasaur"), reactiveModel.evolutionChainPromiseState);
@@ -14,11 +19,21 @@ resolvePromise(getEvolutionChainForPokemon("bulbasaur"), reactiveModel.evolution
 function App() {
     return (
         <div>
+            <HeaderView/>
             <HomePagePresenter model={reactiveModel} />
+            <EvolutionChainPresenter model={reactiveModel} />
         </div>
     );
 }
 
-createApp(App).mount("#root");
+const app = createApp(App);
+
+app.use(PrimeVue, {
+    theme: {
+        preset: Aura,
+    },
+});
+
+app.mount("#root");
 
 window.myModel = reactiveModel;

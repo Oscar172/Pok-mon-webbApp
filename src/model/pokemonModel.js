@@ -1,4 +1,3 @@
-
 /* Reactive model */
 
 import {resolvePromise} from "./resolvePromiseModel.js";
@@ -12,16 +11,20 @@ export const DIFFICULTIES = {
 export const model = {
     evolutionChainPromiseState: {},
 
-    cards: [],                  /* Typ id, name, familyId, familySize */
-    flippedIds: [],             /* id på vända kort */
-    matchedIds: [],             /* id på kort som är lösta */
-    isBoardLocked: false,       /* resolveTurn() låser upp */
-    gameStatus: "playing",      /* typ "playing", "won", "lost" ... */
-    failedChecks: 0,            /* antal felaktiga flips*/
+    cards: [],                 /* Card properties: id, name, familyId, familySize */
+    flippedIds: [],            /* IDs of flipped cards */
+    matchedIds: [],            /* IDs of matched cards */
+    isBoardLocked: false,      /* resolveTurn() unlocks the board */
+    gameStatus: "playing",     /* For example: "playing", "won", "lost" */
+    failedChecks: 0,           /* Not yet sure exactly how this should be counted */
 
-    initialLives: 6, //antal liv vid starten av en spelomgång
-    lives: 6, //antal återstående liv
-    seed: null, //värdet som används för att skapa ett "spel"
+    mismatch: false,
+    submitted: false,
+    mismatchTimeoutId: null,
+
+    initialLives: 6, // Number of lives at the start of a game
+    lives: 6,        // Number of remaining lives
+    seed: null,      // Value used to generate a game
     difficulty: "normal",
     savedGames: {},
 
@@ -39,34 +42,62 @@ export const model = {
         // retrun set this.cards to = promise?
     },
 
-    /* avslutar turen genom att tömma valda kort och låsa upp spelplanen */
+    /* End the turn by clearing the selected cards and unlocking the board */
     resolveTurn() {
+        clearTimeout(this.mismatchTimeoutId);
+        this.mismatchTimeoutId = null;
         this.flippedIds = [];
+        this.mismatch = false;
         this.isBoardLocked = false;
+
+        if (this.failedChecks >= 6) {
+            this.submitted = true;
+            this.gameStatus = "lost";
+        }
     },
 
-    /* ger 100 poäng per matchat kort och drar av 50 per misstag */
-    /* poängen kan aldrig bli lägre än 0 */
+    /* Count the mistake immediately and leave the cards face up for one second */
+    resolveMismatch() {
+        if (this.gameStatus !== "playing" || this.mismatch) {
+            return;
+        }
+        this.mismatch = true;
+        this.isBoardLocked = true;
+        this.failedChecks = this.failedChecks + 1;
+        this.lives = Math.max(0, this.lives - 1);
+        this.mismatchTimeoutId = setTimeout(() => this.resolveTurn(), 1000);
+    },
+
+    /* The score can never be less than 0 */
     calculateScore() {
-        return Math.max(
-            0,
-            this.matchedIds.length * 100 - this.failedChecks * 50
-        );
+        // Award 100 points per matched card, with no deduction for mistakes.
+        // Award a bonus only for a fully solved board: Normal (9 cards) / Expert (12 cards).
+        const basePoints = this.matchedIds.length * 100;
+        const isBoardSolved =
+            this.cards.length > 0 &&
+            this.cards.every(card => this.matchedIds.includes(card.id));
+        const finishBonus = this.cards.length === 12 ? 300 : 100; // change 12 to difficulty, check length
+
+        return basePoints + (isBoardSolved ? finishBonus : 0);
     },
 
-    /* återställer spelomgångens framsteg och liv */
-    /* behåller nuvarande seed om ingen ny anges */
+    /* Reset game progress and lives */
+    /* Keep the current seed if no new seed is provided */
     restartGame(newSeed = this.seed) {
+        clearTimeout(this.mismatchTimeoutId);
+        this.mismatchTimeoutId = null;
         this.seed = newSeed;
         this.flippedIds = [];
         this.matchedIds = [];
         this.failedChecks = 0;
+        this.mismatch = false;
+        this.submitted = false;
         this.lives = this.initialLives;
         this.isBoardLocked = false;
         this.gameStatus = "playing";
     },
 
-    /* samplar poäng och statistik och skickar dem till den angivna lagringsfunktionen (inte implementerad än!) */
+    /* Collect the score and statistics and pass them to the provided storage function (not implemented yet!) */
     async saveResult(persistResult) {
         const result = {
             seed: this.seed,
@@ -76,7 +107,7 @@ export const model = {
             lives: this.lives,
         };
 
-        /* returnerar lagringsgfunktionens resultat och vidarebefordrar eventuella fel */
+        /* Return the storage function's result and propagate any errors */
         return persistResult(result);
     },
 
@@ -86,6 +117,7 @@ export const model = {
         if (this.gameStatus !== "playing") {
             return;
         }
+
         if (this.isBoardLocked) {
             return;
         }
@@ -94,18 +126,18 @@ export const model = {
         if (this.matchedIds.includes(pokemonId)) {
             return;
         }
+
         if (this.flippedIds.includes(pokemonId)) {
             return;
         }
 
         function isClickedCardCB(card) {
-            return (
-                card.id === pokemonId
-            );
+            return card.id === pokemonId;
         }
 
         /* find returns the first card that matches */
         const clickedCard = this.cards.find(isClickedCardCB);
+
         if (!clickedCard) {
             return;
         }
@@ -114,15 +146,13 @@ export const model = {
         const firstFlippedId = this.flippedIds[0];
 
         function isFirstFlippedCB(card) {
-            return (
-                card.id === firstFlippedId
-            );
+            return card.id === firstFlippedId;
         }
 
         /* find returns the first card that matches */
         const firstFlippedCard = this.cards.find(isFirstFlippedCB);
 
-        const isMismatch = 
+        const isMismatch =
             firstFlippedCard !== undefined &&
             firstFlippedCard.familyId !== clickedCard.familyId;
 
@@ -131,9 +161,11 @@ export const model = {
 
         /* Wrong family */
         if (isMismatch) {
+            this.resolveMismatch();
             this.isBoardLocked = true;
             this.lives = this.lives - 1;
             this.failedChecks = this.failedChecks + 1;
+
             if (this.lives <= 0) {
                 this.gameStatus = "lost";
             }
