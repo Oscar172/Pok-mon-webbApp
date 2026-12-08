@@ -5,6 +5,7 @@ import { model } from "./model/pokemonModel.js";
 import { resolvePromise } from "./model/resolvePromiseModel.js";
 import { getEvolutionChainForPokemon } from "./service/pokemonService.js";
 import { EvolutionChainPresenter } from "./presenters/evolutionChainPresenter.jsx";
+import { HomePagePresenter } from "./presenters/homePagePresenter.jsx";
 
 import "./style.css";
 import PrimeVue from "primevue/config";
@@ -19,6 +20,7 @@ function App() {
     return (
         <div>
             <HeaderView/>
+            <HomePagePresenter model={reactiveModel} />
             <EvolutionChainPresenter model={reactiveModel} />
         </div>
     );

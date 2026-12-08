@@ -7,7 +7,7 @@
 
 ## Responsibility
 
-AI use for User prototype and associated work with that are described in that document.
+AI use for User prototype test documentation and associated work with that are described in each of those documents.
 
 All AI-generated code was reviewed, tested and adapted by the project members to ensure compliance with the course requirements.
 *Add to this before handing in mid-project review if we missed something*
@@ -28,7 +28,7 @@ Copy the exact prompt. "...you only need to document the most useful prompts rat
 **Contribution:**
 [Describe how AI contributed]
 
-### 2. Lovable identifying methods for our Model from Prototype
+### 2. Lovable, identifying methods for our Model from Prototype
 **Prompt:**
 Decide what data and methods are going to be in the Model. This may change as the project grows, and then you'll have to commit to the Model, which everybody uses.
 
@@ -42,9 +42,69 @@ In our own project we want to create this game. You know the frameworks etc. fro
 **Contribution:**
 This gave us some initial structure for our Model in order to more quickly divide work, get started and also helped identify the needed methods for working towards creating our game.
 
-### 3. XX
+For example: 
+    loadDailyPuzzle(date, seed?)
+    flipCard(pokemonId)
+    checkGroup()
+    resolveTurn()
+    calculateScore()
+    restartGame(newSeed?)
+    saveResult()
+
+The prompt was run again after User Prototype test 2, in order to identify needed changes. For example, removing checkGroup().
+
+### 3. Gemini, creating seed for daily memorymap
+**Prompt:**
+Implement deterministic daily puzzle seeding using ${date}-${difficulty} (with an optional devSeed override) so everyone gets the exact same board per date and mode, while keeping Normal and Expert distinct.
+
+Convert the seed string into a numeric value to drive a simple, stateless pseudo-random generator, ensuring unpredictable shuffling across both the candidate Pokémon pool (preventing sequential Pokédex clustering) and the final board layout while keeping the logic straightforward and maintainable.
+
+**Contribution:**
+By getting examples from Gemini it helped to create the seeding structure for the daily puzzle game.
+
+
+### 4. Loavable, Feedback on View architecture
+**Prompt:**
+topbar View (headerView)
+HomePageView (startPage)
+GameView(
+-	NormalView
+-	ExpertView)
+suspenseView (loadingView) (ev pokemonboll)
+
+(leaderboard View)
+		Leaderboard
+            DAILY
+            ALL-TIME
+            Top 10
+(authenticationView)
+
+We thought about building these views first
+
+**Contribution:**
+In the prompt are the initial views that the group identified needed to be built, with the later views in round brackets (). Lovable recommended to combine NormalView and ExpertView into just one GameView where the gridsize can be changed depending on the card amount.
+
+Lovable also suggested which props migth suit each views.
+
+
+### 5. Gemini, Correcting on function removeLaterEvolutions in pokemonService.js
+**Prompt:**
+Write a JavaScript function that flattens a nested PokéAPI evolution chain into a flat array of card objects and filters out Pokémon from later generations. Use standard for loops instead of recursion, attach the total family size to each card, and briefly explain how the loop handles multiple evolution stages and avoids duplicates.
+
+**Contribution:**
+Helped correct and build the function for filtering away later generations from an evolution chain. Handling the specific API-structure.
+
+
+### 6. XX
 **Prompt:**
 [Insert prompt]
 
 **Contribution:**
 [Describe how AI contributed]
+
+### 4. Claude identifying helper functions for saving a game
+**Prompt:**
+Help me to identify if there are any helper functions that could be implemented to help with writing a function that saves a games information so that a user could go back to an uncompleted game without losing what they already played.
+
+**Contribution:**
+Claude identified the helper functions needed to save and restore a game: getCurrentGame, which takes a snapshot of the current game, and loadGame, which loads a snapshot back into the model. It also suggested reusing our existing restartGame when there is no saved game. It pointed out that half-flipped cards and a locked board should not be saved, since they belong to the current turn. We used these helpers in chooseDifficulty.

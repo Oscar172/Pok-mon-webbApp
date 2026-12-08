@@ -1,5 +1,5 @@
 # Work Log
-
+Work log for independent work, IE when outside shared planned hours.
 ## Oscar
 
 ### 02/12
