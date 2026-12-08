@@ -1,5 +1,66 @@
 @import "tailwindcss";
 
+@theme {
+    --font-pixel: "Silkscreen", monospace;
+    --font-body: "Space Grotesk", sans-serif;
+
+    --color-cream: #fdf6e7;
+    --color-ink: #261c17;
+    --color-screen: #d8e8c8;
+    --color-poke-red: #c1152f;
+    --color-poke-yellow: #ecb318;
+    --color-lens: #3ba9e6;
+    --color-bezel: #dcdcdc;
+    --color-dex-red: #d6243a;
+}
+
 body {
     margin: 0;
+}
+
+.loading-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 48px 24px;
+}
+
+.loading-pokeball {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border: 4px solid black;
+    border-radius: 50%;
+    background: linear-gradient(
+        to bottom,
+        #e33535 0% 45%,
+        black 45% 55%,
+        white 55% 100%
+    );
+    animation: pokeball-spin 1s linear infinite;
+}
+
+.loading-pokeball::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 4px solid black;
+    border-radius: 50%;
+    background: white;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes pokeball-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }

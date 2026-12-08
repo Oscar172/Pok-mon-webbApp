@@ -120,7 +120,7 @@ How is the loadDailyPuzzle affected by the finished getDailyPuzzle?
 Gemini corrected the earlier written function to work with the finished getDailyPuzzle.
 
 
-### 4. Claude identifying helper functions for saving a game
+### 6. Claude identifying helper functions for saving a game
 **Prompt:**
 Help me to identify if there are any helper functions that could be implemented to help with writing a function that saves a games information so that a user could go back to an uncompleted game without losing what they already played.
 
@@ -134,3 +134,9 @@ Claude identified the helper functions needed to save and restore a game: getCur
 
 **Contribution:**
 [Describe how AI contributed]
+### 7. ChatGPT generating a spinning pokéball as a loading.gif
+**Propmt:**
+Create CSS for .loading-view and .loading-pokeball: center a spinning red-and-white Poké Ball with text underneath. Use a gradient, a pseudo-element for the center button, and a one-second rotation animation.
+
+**Contribution:**
+AI generated CSS for the loading view, including the Poké Ball design, centered layout, and spinning animation.

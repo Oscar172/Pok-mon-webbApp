@@ -1,5 +1,5 @@
 /* Reactive model */
-
+import { TEST_CARDS } from "./testCardsModel.js";
 import {resolvePromise} from "./resolvePromiseModel.js";
 import {getDailyPuzzle} from "../service/pokemonService.js"
 import { userFeature } from "../features/users/userModel.js";
@@ -28,6 +28,7 @@ export const model = {
     seed: null,      // Value used to generate a game
     difficulty: "normal",
     savedGames: {},
+    generation: 1,
 
     ...userFeature,
 
@@ -35,6 +36,10 @@ export const model = {
 
     goHome() {
         this.screen = "home";
+    },
+
+    goToAuth() {
+    this.screen = "auth";
     },
 
     /* Load daily puzzle 
@@ -101,6 +106,10 @@ export const model = {
         const finishBonus = this.cards.length === 12 ? 300 : 100; // change 12 to difficulty, check length
 
         return basePoints + (isBoardSolved ? finishBonus : 0);
+    },
+
+    maxScore() {
+        return DIFFICULTIES[this.difficulty].cards * 100;
     },
 
     /* Reset game progress and lives */
@@ -184,13 +193,6 @@ export const model = {
         /* Wrong family */
         if (isMismatch) {
             this.resolveMismatch();
-            this.isBoardLocked = true;
-            this.lives = this.lives - 1;
-            this.failedChecks = this.failedChecks + 1;
-
-            if (this.lives <= 0) {
-                this.gameStatus = "lost";
-            }
             return;
         }
 
@@ -262,6 +264,8 @@ export const model = {
         return hasProgress && game.gameStatus === "playing";
     },
 
+    /* add a function startGame() */
+
     /* if the player switches difficulty the current game is saved so that the player can
        go back to any difficulty without having finished a game */
     chooseDifficulty(difficulty) {
@@ -290,7 +294,7 @@ export const model = {
             this.loadGame(savedGame);
         } else {
             /* if there is no saved game a new one is started */
-            this.cards = [];
+            this.cards = TEST_CARDS[difficulty]; // TEMPORARY, should be: this.cards = [];
             this.restartGame(null);
         }
     },

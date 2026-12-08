@@ -1,19 +1,20 @@
 import { HomePageView } from "../views/homePageView.jsx";
 
 export function HomePagePresenter(props) {
+    const model = props.model;
 
     function selectDifficultyACB(level) {
-        props.model.chooseDifficulty(level);
+        model.chooseDifficulty(level);
     }
 
     function startACB() {
-        props.model.startGame();
+        model.startGame(); // startGame() needs to be added in model
     }
 
     return (
         <HomePageView 
-            difficulty={props.model.difficulty}
-            hasStarted={props.model.hasSavedGame(props.model.difficulty)}
+            difficulty={model.difficulty}
+            hasStarted={model.hasSavedGame(model.difficulty)}
             onSelectDifficulty={selectDifficultyACB}
             onStart={startACB}
         />
