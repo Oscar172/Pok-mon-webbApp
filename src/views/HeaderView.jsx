@@ -12,7 +12,7 @@ import AutoComplete from "primevue/autocomplete";
 
 export function HeaderView(){
     return (
-        <header style={{ borderBottom: "4px solid black", backgroundColor: "red", }}>
+        <header style={{ borderBottom: "4px solid black", backgroundColor: "#c1152f", }}>
             <div
                 style={{
                     maxWidth: "1100px",
