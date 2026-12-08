@@ -94,13 +94,31 @@ Write a JavaScript function that flattens a nested PokéAPI evolution chain into
 **Contribution:**
 Helped correct and build the function for filtering away later generations from an evolution chain. Handling the specific API-structure.
 
-
-### 6. XX
+### 6. Gemini, Writing main part of getDailyPuzzle in pokemonService.js
 **Prompt:**
-[Insert prompt]
+Help me finish getDailyPuzzle in pokemonService.js using my existing helper functions (getCardCountForDifficulty, getGenerationConfig, extractIDfromURL, getEvolutionChainForPokemon, and seededRandom).
 
 **Contribution:**
-[Describe how AI contributed]
+Wrote main part of getDailyPuzzle based on manually written code structure and provided the logic to solve the user specified filtering.
+
+### 7. Gemini, correcting loadDailyPuzzle in pokemonModel.js
+**Prompt:**
+loadDailyPuzzle(date, difficulty, generation, devSeed) {
+
+const promise = getDailyPuzzle(date, difficulty, generation, devSeed);
+
+resolvePromise(promise, this.evolutionChainPromiseState);
+
+
+// retrun set this.cards to = promise?
+
+},
+
+How is the loadDailyPuzzle affected by the finished getDailyPuzzle?
+
+**Contribution:**
+Gemini corrected the earlier written function to work with the finished getDailyPuzzle.
+
 
 ### 4. Claude identifying helper functions for saving a game
 **Prompt:**
@@ -108,3 +126,11 @@ Help me to identify if there are any helper functions that could be implemented 
 
 **Contribution:**
 Claude identified the helper functions needed to save and restore a game: getCurrentGame, which takes a snapshot of the current game, and loadGame, which loads a snapshot back into the model. It also suggested reusing our existing restartGame when there is no saved game. It pointed out that half-flipped cards and a locked board should not be saved, since they belong to the current turn. We used these helpers in chooseDifficulty.
+
+
+### 6. XX
+**Prompt:**
+[Insert prompt]
+
+**Contribution:**
+[Describe how AI contributed]
