@@ -1,3 +1,5 @@
+/* Information gathered from firebase */
+
 export function AuthView(props) {
     
     function loginACB(event) {
@@ -7,7 +9,7 @@ export function AuthView(props) {
 
         props.onLogin({
             email: formData.get("email").trim(),
-            password: formData.get(password),
+            password: formData.get("password"),
         });
     }
 
@@ -16,6 +18,13 @@ export function AuthView(props) {
             <h2 class="text-2xl font-bold">
                 {props.user ? "Your profile" : "Sign in"}
             </h2>
+
+            {props.errorMessage && (
+                <p role="alert" class="mt-4 text-red-700">
+                    {props.errorMessage}
+                </p>
+            )}
+
             {!props.user && (
                 <form
                     class="mt-4 flex flex-col gap-4"

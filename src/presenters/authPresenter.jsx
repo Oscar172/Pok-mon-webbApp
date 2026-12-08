@@ -1,3 +1,5 @@
+/* Information gathered from firebase */
+
 import { AuthView } from "../views/authView.jsx";
 
 export function AuthPresenter(props) {
@@ -7,7 +9,8 @@ export function AuthPresenter(props) {
     
     return ( 
         <AuthView 
-            user={props.model.user} 
+            user={props.model.user}
+            errorMessage={props.model.errorMessage} 
             onLogin={loginACB}
             />
     );
