@@ -5,13 +5,18 @@ import { model } from "./model/pokemonModel.js";
 import { resolvePromise } from "./model/resolvePromiseModel.js";
 import { getEvolutionChainForPokemon } from "./service/pokemonService.js";
 import { EvolutionChainPresenter } from "./presenters/evolutionChainPresenter.jsx";
+import { HomePagePresenter } from "./presenters/homePagePresenter.jsx";
 
 const reactiveModel = reactive(model);
 
 resolvePromise(getEvolutionChainForPokemon("bulbasaur"), reactiveModel.evolutionChainPromiseState);
 
 function App() {
-    return <EvolutionChainPresenter model={reactiveModel} />;
+    return (
+        <div>
+            <HomePagePresenter model={reactiveModel} />
+        </div>
+    );
 }
 
 createApp(App).mount("#root");

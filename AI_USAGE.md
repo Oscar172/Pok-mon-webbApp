@@ -101,3 +101,10 @@ Helped correct and build the function for filtering away later generations from 
 
 **Contribution:**
 [Describe how AI contributed]
+
+### 4. Claude identifying helper functions for saving a game
+**Prompt:**
+Help me to identify if there are any helper functions that could be implemented to help with writing a function that saves a games information so that a user could go back to an uncompleted game without losing what they already played.
+
+**Contribution:**
+Claude identified the helper functions needed to save and restore a game: getCurrentGame, which takes a snapshot of the current game, and loadGame, which loads a snapshot back into the model. It also suggested reusing our existing restartGame when there is no saved game. It pointed out that half-flipped cards and a locked board should not be saved, since they belong to the current turn. We used these helpers in chooseDifficulty.

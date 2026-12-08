@@ -2,7 +2,12 @@
 /* Reactive model */
 
 import {resolvePromise} from "./resolvePromiseModel.js";
-import {getDailyPuzzle} from"../service/pokemonService.js"
+import {getDailyPuzzle} from "../service/pokemonService.js"
+
+export const DIFFICULTIES = {
+    normal: {cards: 9, bonus: 100},
+    expert: {cards: 12, bonus: 300},
+};
 
 export const model = {
     evolutionChainPromiseState: {},
@@ -12,11 +17,13 @@ export const model = {
     matchedIds: [],             /* id på kort som är lösta */
     isBoardLocked: false,       /* resolveTurn() låser upp */
     gameStatus: "playing",      /* typ "playing", "won", "lost" ... */
-    failedChecks: 0,            /* vet ej hur denna ska räknas exakt */
+    failedChecks: 0,            /* antal felaktiga flips*/
 
     initialLives: 6, //antal liv vid starten av en spelomgång
     lives: 6, //antal återstående liv
     seed: null, //värdet som används för att skapa ett "spel"
+    difficulty: "normal",
+    savedGames: {},
 
     /* Load daily puzzle 
         difficulty could be "normal" or "expert"
@@ -73,9 +80,9 @@ export const model = {
         return persistResult(result);
     },
 
-        flipCard(pokemonId) {
+    flipCard(pokemonId) {
 
-        /* om gameStatus inte är playing ska det inte gå att spela om isBoardLocked är true ska det inte gå att spela */
+        /* it should not be possible to play if gameStatus is not playing or if isBoardLocked is true */
         if (this.gameStatus !== "playing") {
             return;
         }
@@ -83,7 +90,7 @@ export const model = {
             return;
         }
 
-        /* om kortet redan är matchat ska det inte gå att vända om kortet redan är flipped ska det inte gå att vända */
+        /* a card that is already matched or already flipped cannot be flipped */
         if (this.matchedIds.includes(pokemonId)) {
             return;
         }
@@ -97,13 +104,13 @@ export const model = {
             );
         }
 
-        /* find returnerar första kortet som matchar */
+        /* find returns the first card that matches */
         const clickedCard = this.cards.find(isClickedCardCB);
         if (!clickedCard) {
             return;
         }
 
-        /* kolla om kortet som vänds är i samma chain/familj som andra kort som redan är vända */
+        /* check if the flipped card is in the same chain/family as the cards that are already flipped */
         const firstFlippedId = this.flippedIds[0];
 
         function isFirstFlippedCB(card) {
@@ -112,16 +119,17 @@ export const model = {
             );
         }
 
-        /* find returnerar första kortet som matchar */
+        /* find returns the first card that matches */
         const firstFlippedCard = this.cards.find(isFirstFlippedCB);
 
         const isMismatch = 
             firstFlippedCard !== undefined &&
             firstFlippedCard.familyId !== clickedCard.familyId;
 
-        /* uppdatera state */
+        /* update state */
         this.flippedIds = [...this.flippedIds, pokemonId];
 
+        /* Wrong family */
         if (isMismatch) {
             this.isBoardLocked = true;
             this.lives = this.lives - 1;
@@ -129,63 +137,107 @@ export const model = {
             if (this.lives <= 0) {
                 this.gameStatus = "lost";
             }
-        }
-    },
-
-    checkGroup() {
-        /* om gameStatus inte är playing ska det inte gå att checka om brädet är låst har missen redan räknats i flipCard */
-        if (this.gameStatus !== "playing") {
-            return;
-        }
-        if (this.isBoardLocked) {
             return;
         }
 
-        /* minst ett kort måste vara vänt */
-        if (this.flippedIds.length === 0) {
-            return;
-        }
+        /* Right family, check if the family is complete */
+        const isFamilyComplete = this.flippedIds.length === clickedCard.familySize;
 
-        /* hämta korten som är vända */
-        const flippedIds = this.flippedIds;
-
-        function isFlippedCB(card) {
-            return (
-                flippedIds.includes(card.id)
-            );
-        }
-
-        /* filter returnerar en array med alla kort som matchar */
-        const flippedCards = this.cards.filter(isFlippedCB);
-
-        /* är det en hel familj? alla samma familj och rätt antal kort */
-        const firstCard = flippedCards[0];
-
-        function isSameFamilyCB(card) {
-            return (
-                card.familyId === firstCard.familyId
-            );
-        }
-        const isCompleteFamily =
-            flippedCards.every(isSameFamilyCB) &&
-            flippedCards.length === firstCard.familySize;
-
-        /* uppdatera state */
-        if (isCompleteFamily) {
+        if (isFamilyComplete) {
             this.matchedIds = [...this.matchedIds, ...this.flippedIds];
             this.flippedIds = [];
 
             if (this.matchedIds.length === this.cards.length) {
                 this.gameStatus = "won";
             }
-        } else {
-            this.failedChecks = this.failedChecks + 1;
-            this.lives = this.lives - 1;
-            this.isBoardLocked = true; /* resolveTurn() vänder tillbaka korten */
-
-            if (this.lives <= 0) {
-                this.gameStatus = "lost";
-            }
         }
-    }
+
+        /* Right family but there are more cards left to match, nothing happens */
+    },
+
+    /* collects the information of the current game in an object so that it can be saved
+       in savedGames if the player switches difficulty during a game */
+    getCurrentGame() {
+        return {
+            seed: this.seed,
+            cards: this.cards,
+            flippedIds: [],
+            matchedIds: this.matchedIds,
+            failedChecks: this.failedChecks,
+            lives: this.lives,
+            gameStatus: this.gameStatus,
+        };
+    },
+
+    /* loads a saved game so that the player can continue from where they left off */
+    loadGame(game) {
+        this.seed = game.seed;
+        this.cards = game.cards;
+        this.flippedIds = game.flippedIds;
+        this.matchedIds = game.matchedIds;
+        this.failedChecks = game.failedChecks;
+        this.lives = game.lives;
+        this.gameStatus = game.gameStatus;
+        this.isBoardLocked = false;
+    },
+
+    /* checks if there is a started game that is not finished for a difficulty,
+       can be used by the presenter to show "Continue" instead of "Start the challenge"
+       in the view */
+    hasSavedGame(difficulty) {
+        let game;
+
+        /* the chosen difficulty is in the model, the others are in savedGames */
+        if (difficulty === this.difficulty) {
+            game = this.getCurrentGame();
+        } else {
+            game = this.savedGames[difficulty];
+        }
+
+        /* no game has been played for this difficulty */
+        if (!game) {
+            return false;
+        }
+
+        /* the player has done something in this game */
+        const hasProgress = 
+            game.matchedIds.length > 0 ||
+            game.failedChecks > 0;
+
+        /* the game can only be continued if it is not finished */
+        return hasProgress && game.gameStatus === "playing";
+    },
+
+    /* if the player switches difficulty the current game is saved so that the player can
+       go back to any difficulty without having finished a game */
+    chooseDifficulty(difficulty) {
+        /* protects against invalid values from the view, e.g. "Normal" or "Expert" */
+        if (!(difficulty in DIFFICULTIES)) {
+            return;
+        }
+
+        /* if the player does not switch we do nothing */
+        if (difficulty === this.difficulty) {
+            return;
+        }
+
+        /* save the current game under the right difficulty */
+        this.savedGames = {
+            ...this.savedGames,
+            [this.difficulty]: this.getCurrentGame(),
+        };
+        
+        this.difficulty = difficulty;
+
+        /* if there is a saved game for this difficulty we load that game */
+        const savedGame = this.savedGames[difficulty];
+
+        if (savedGame) {
+            this.loadGame(savedGame);
+        } else {
+            /* if there is no saved game a new one is started */
+            this.cards = [];
+            this.restartGame(null);
+        }
+    },
 };
