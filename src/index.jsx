@@ -30,16 +30,12 @@ function App() {
                 <div>
                     <HomePagePresenter model={reactiveModel} />
                     <EvolutionChainPresenter model={reactiveModel} />
+                    <GamePresenter model={reactiveModel} />
                 </div>
             )}
             {reactiveModel.screen === "auth" && (
                 <AuthPresenter model={reactiveModel} />
             )}
-<<<<<<< HEAD
-=======
-            <EvolutionChainPresenter model={reactiveModel} />
-            <GamePresenter model={reactiveModel} />
->>>>>>> origin/main
         </div>
     );
 }
