@@ -1,5 +1,6 @@
 import { GameView } from "../views/gameView.jsx";
 import { DIFFICULTIES } from "../model/pokemonModel.js";
+import { LoadingView } from "../views/loadingView.jsx";
 
 export function GamePresenter(props) {
     const model = props.model;
@@ -18,7 +19,7 @@ export function GamePresenter(props) {
 
     /* if puzzle is loading */
     if (promiseState.promise && !promiseState.data) {
-        return // suspence view?
+        return <LoadingView label="Catching today's Pokémon..." />;
     }
 
     return (
