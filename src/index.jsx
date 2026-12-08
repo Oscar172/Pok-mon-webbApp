@@ -13,9 +13,6 @@ import Aura from "@primeuix/themes/aura";
 
 const reactiveModel = reactive(model);
 
-import { TEST_CARDS } from "./model/testCardsModel.js";
-reactiveModel.cards = TEST_CARDS[reactiveModel.difficulty]; // TEMPORARY
-
 function App() {
     return (
         <div>

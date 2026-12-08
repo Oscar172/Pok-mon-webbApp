@@ -1,5 +1,5 @@
 /* Reactive model */
-import { TEST_CARDS } from "./testCardsModel.js";
+
 import {resolvePromise} from "./resolvePromiseModel.js";
 import {getDailyPuzzle} from "../service/pokemonService.js"
 import { userFeature } from "../features/users/userModel.js";
@@ -265,6 +265,13 @@ export const model = {
     },
 
     /* add a function startGame() */
+    startGame() {
+        if (this.hasSavedGame(this.difficulty)) {
+            return;
+        }
+        const today = new Date().toISOString().slice(0, 10); // testar 
+        this.loadDailyPuzzle(today, this.difficulty, this.generation);
+    },
 
     /* if the player switches difficulty the current game is saved so that the player can
        go back to any difficulty without having finished a game */
@@ -294,7 +301,7 @@ export const model = {
             this.loadGame(savedGame);
         } else {
             /* if there is no saved game a new one is started */
-            this.cards = TEST_CARDS[difficulty]; // TEMPORARY, should be: this.cards = [];
+            this.cards = [];
             this.restartGame(null);
         }
     },
