@@ -2,6 +2,7 @@
 
 import {resolvePromise} from "./resolvePromiseModel.js";
 import {getDailyPuzzle} from "../service/pokemonService.js"
+import { userFeature } from "../features/users/userModel.js";
 
 export const DIFFICULTIES = {
     normal: {cards: 9, bonus: 100},
@@ -27,6 +28,14 @@ export const model = {
     seed: null,      // Value used to generate a game
     difficulty: "normal",
     savedGames: {},
+
+    ...userFeature,
+
+    screen: "home",
+
+    goHome() {
+        this.screen = "home";
+    },
 
     /* Load daily puzzle 
         difficulty could be "normal" or "expert"
