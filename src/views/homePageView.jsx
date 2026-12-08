@@ -34,7 +34,7 @@ export function HomePageView(props) {
                 <button style={difficultyStyle("expert")} class={difficultyClass("expert")} onClick={onExpertClickedACB}>EXPERT</button>
             </div>
             <button onClick={onStartClickedACB}>
-                {props.hasStarted ? "CONTINUE" : "START THE CHALLANGE"}
+                {props.hasStarted ? "CONTINUE" : "START THE CHALLENGE"}
             </button>
         </div>
     );
