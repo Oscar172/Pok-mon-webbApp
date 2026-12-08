@@ -99,7 +99,7 @@ Helped correct and build the function for filtering away later generations from 
 Help me finish getDailyPuzzle in pokemonService.js using my existing helper functions (getCardCountForDifficulty, getGenerationConfig, extractIDfromURL, getEvolutionChainForPokemon, and seededRandom).
 
 **Contribution:**
-Wrote main part of getDailyPuzzle based on manually written code structure and provided the logic to solve the user specified filtering.
+Wrote main part of getDailyPuzzle based on manually written code structure and provided the logic to solve the user specified filtering. The comments were added manually.
 
 ### 7. Gemini, correcting loadDailyPuzzle in pokemonModel.js
 **Prompt:**
