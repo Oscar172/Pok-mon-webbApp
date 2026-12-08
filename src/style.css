@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+@theme {
+    --font-pixel: "Silkscreen", monospace;
+    --font-body: "Space Grotesk", sans-serif;
+
+    --color-cream: #fdf6e7;
+    --color-ink: #261c17;
+    --color-screen: #d8e8c8;
+    --color-poke-red: #c1152f;
+    --color-poke-yellow: #ecb318;
+    --color-lens: #3ba9e6;
+    --color-bezel: #dcdcdc;
+    --color-dex-red: #d6243a;
+}
+
 body {
     margin: 0;
 }
