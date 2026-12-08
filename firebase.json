@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "dh2642-1a6e2-pokemon",
     "public": "dist",
     "ignore": [
       "firebase.json",
