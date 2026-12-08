@@ -58,14 +58,24 @@ export function HeaderView(props) {
                 >
                     <button 
                         type="button"
-                        class="rounded-lg border-2 border-black bg-yellow-400 px-4 py-2 font-semibold text-black shadow-[0_4px_0_black] transition-transform active:translate-y-0.5"
+                        class={
+                            "font-pixel rounded-lg border-2 border-ink bg-[#ecb417] px-4 py-2 text-black " +
+                            "shadow-[0_6px_0_var(--color-ink)] transition-all duration-150 " +
+                            "hover:-translate-y-0.5 hover:shadow-[0_8px_0_var(--color-ink)] " +
+                            "active:translate-y-1.5 active:shadow-none"
+                        }
                     >
                         Leaderboard
                     </button>
                     <button 
                         type="button"
                         onClick={props.onOpenAuth}
-                        class="rounded-lg border-2 border-black bg-yellow-400 px-4 py-2 font-semibold text-black shadow-[0_4px_0_black] transition-transform active:translate-y-0.5"
+                        class={
+                            "font-pixel rounded-lg border-2 border-ink bg-[#ecb417] px-4 py-2 text-black " +
+                            "shadow-[0_6px_0_var(--color-ink)] transition-all duration-150 " +
+                            "hover:-translate-y-0.5 hover:shadow-[0_8px_0_var(--color-ink)] " +
+                            "active:translate-y-1.5 active:shadow-none"
+                        }
                     >
                             {props.user ?? "Sign in"}
                     </button>
@@ -74,3 +84,4 @@ export function HeaderView(props) {
         </header>
     );
 }
+
