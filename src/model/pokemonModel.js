@@ -29,7 +29,7 @@ export const model = {
         const promise = getDailyPuzzle(date, difficulty, generation, devSeed);
         resolvePromise(promise, this.evolutionChainPromiseState);
 
-        //set this.cards to = promise?
+        // retrun set this.cards to = promise?
     },
 
     /* avslutar turen genom att tömma valda kort och låsa upp spelplanen */

@@ -63,7 +63,7 @@ Convert the seed string into a numeric value to drive a simple, stateless pseudo
 By getting examples from Gemini it helped to create the seeding structure for the daily puzzle game.
 
 
-### 3. Loavable, Feedback on View architecture
+### 4. Loavable, Feedback on View architecture
 **Prompt:**
 topbar View (headerView)
 HomePageView (startPage)
@@ -87,8 +87,15 @@ In the prompt are the initial views that the group identified needed to be built
 Lovable also suggested which props migth suit each views.
 
 
+### 5. Gemini, Correcting on function removeLaterEvolutions in pokemonService.js
+**Prompt:**
+Write a JavaScript function that flattens a nested PokéAPI evolution chain into a flat array of card objects and filters out Pokémon from later generations. Use standard for loops instead of recursion, attach the total family size to each card, and briefly explain how the loop handles multiple evolution stages and avoids duplicates.
 
-### 3. XX
+**Contribution:**
+Helped correct and build the function for filtering away later generations from an evolution chain. Handling the specific API-structure.
+
+
+### 6. XX
 **Prompt:**
 [Insert prompt]
 

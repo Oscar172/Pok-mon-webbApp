@@ -135,6 +135,9 @@ export function getDailyPuzzle(date, difficulty, generation, devSeed){
 
     /* function that randomizes the order for the cards */
 
+    /* function for checking if a pokemon exists in todays game*/
+
+    /* check remainining card slots out of 9 or 12 */
 
     
     return fetchJson(`${BASE_URL}/generation/${genConfig.generationId}/`)
