@@ -82,6 +82,10 @@ export const model = {
         return basePoints + (isBoardSolved ? finishBonus : 0);
     },
 
+    maxScore() {
+        return DIFFICULTIES[this.difficulty].cards * 100;
+    },
+
     /* Reset game progress and lives */
     /* Keep the current seed if no new seed is provided */
     restartGame(newSeed = this.seed) {
