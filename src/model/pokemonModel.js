@@ -27,6 +27,7 @@ export const model = {
     seed: null,      // Value used to generate a game
     difficulty: "normal",
     savedGames: {},
+    generation: 1,
 
     /* Load daily puzzle 
         difficulty could be "normal" or "expert"
@@ -162,13 +163,6 @@ export const model = {
         /* Wrong family */
         if (isMismatch) {
             this.resolveMismatch();
-            this.isBoardLocked = true;
-            this.lives = this.lives - 1;
-            this.failedChecks = this.failedChecks + 1;
-
-            if (this.lives <= 0) {
-                this.gameStatus = "lost";
-            }
             return;
         }
 
@@ -239,6 +233,8 @@ export const model = {
         /* the game can only be continued if it is not finished */
         return hasProgress && game.gameStatus === "playing";
     },
+
+    /* add a function startGame() */
 
     /* if the player switches difficulty the current game is saved so that the player can
        go back to any difficulty without having finished a game */
