@@ -170,7 +170,7 @@ export function getDailyPuzzle(date, difficulty, generation = 1, devSeed){
         
         /* Recursively picks evolution chains to the puzzle */
         function pickNextChain(index) {
-                /* Checks if total is complete or the list is ended*/
+                /* Checks if total is complete or the list is ended, for example if numberOfcards is greater than shuffledSpecies*/
             if (collectedCards.length === numberOfCards || index >= shuffledSpecies.length) {
                 return shuffleWithSeed(collectedCards, seed, getCardIdCB);
             }
@@ -182,7 +182,7 @@ export function getDailyPuzzle(date, difficulty, generation = 1, devSeed){
                     return pickNextChain(index + 1);
             }
 
-            /* Adds the chain to  */
+            /* Adds the chain to the collectedCards if conditions are met */
             return getEvolutionChainForPokemon(speciesId, genConfig.maxId)
                 .then(function gotFamilyACB(family) {
                     /* If the family size is within the numberOfCards its added */
