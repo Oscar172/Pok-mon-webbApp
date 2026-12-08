@@ -6,6 +6,7 @@ import { resolvePromise } from "./model/resolvePromiseModel.js";
 import { getEvolutionChainForPokemon } from "./service/pokemonService.js";
 import { EvolutionChainPresenter } from "./presenters/evolutionChainPresenter.jsx";
 import { HomePagePresenter } from "./presenters/homePagePresenter.jsx";
+import { GamePresenter } from "./presenters/gamePresenter.jsx";
 import { HeaderPresenter } from "./presenters/headerPresenter.jsx";
 import { AuthPresenter } from "./presenters/authPresenter.jsx";
 
@@ -14,6 +15,9 @@ import PrimeVue from "primevue/config";
 import Aura from "@primeuix/themes/aura";
 
 const reactiveModel = reactive(model);
+
+import { TEST_CARDS } from "./model/testCardsModel.js";
+reactiveModel.cards = TEST_CARDS[reactiveModel.difficulty]; // TEMPORARY
 
 resolvePromise(getEvolutionChainForPokemon("bulbasaur"), reactiveModel.evolutionChainPromiseState);
 
@@ -31,6 +35,11 @@ function App() {
             {reactiveModel.screen === "auth" && (
                 <AuthPresenter model={reactiveModel} />
             )}
+<<<<<<< HEAD
+=======
+            <EvolutionChainPresenter model={reactiveModel} />
+            <GamePresenter model={reactiveModel} />
+>>>>>>> origin/main
         </div>
     );
 }
