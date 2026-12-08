@@ -64,6 +64,7 @@ export function HeaderView(props) {
                     </button>
                     <button 
                         type="button"
+                        onClick={props.onOpenAuth}
                         class="rounded-lg border-2 border-black bg-yellow-400 px-4 py-2 font-semibold text-black shadow-[0_4px_0_black] transition-transform active:translate-y-0.5"
                     >
                             {props.user ?? "Sign in"}

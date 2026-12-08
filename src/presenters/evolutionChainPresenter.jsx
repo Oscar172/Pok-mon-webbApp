@@ -1,4 +1,5 @@
 import { EvolutionChainView } from "../views/evolutionChainView";
+import { LoadingView } from "../views/loadingView.jsx";
 
 /**
  * Displays loading status, an error, or the Pokémon evolution chain.
@@ -21,10 +22,7 @@ export function EvolutionChainPresenter(props) {
 
     if (!promiseState.data) {
         return (
-            <img 
-                src="https://tenor.com/sv/view/pikachu-pokemon-go-gif-22362761"
-                alt="Loading evolution chain..."
-            />
+            <LoadingView label="Catching today's Pokémon..." />
         );
     }
     return <EvolutionChainView chain={promiseState.data} />;

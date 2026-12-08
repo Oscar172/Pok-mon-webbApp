@@ -8,6 +8,7 @@ import { EvolutionChainPresenter } from "./presenters/evolutionChainPresenter.js
 import { HomePagePresenter } from "./presenters/homePagePresenter.jsx";
 import { GamePresenter } from "./presenters/gamePresenter.jsx";
 import { HeaderPresenter } from "./presenters/headerPresenter.jsx";
+import { AuthPresenter } from "./presenters/authPresenter.jsx";
 
 import "./style.css";
 import PrimeVue from "primevue/config";
@@ -24,11 +25,21 @@ function App() {
     return (
         <div>
             <HeaderPresenter model={reactiveModel} />
+
             {reactiveModel.screen === "home" && (
-                <HomePagePresenter model={reactiveModel} />
+                <div>
+                    <HomePagePresenter model={reactiveModel} />
+                    <EvolutionChainPresenter model={reactiveModel} />
+                </div>
             )}
+            {reactiveModel.screen === "auth" && (
+                <AuthPresenter model={reactiveModel} />
+            )}
+<<<<<<< HEAD
+=======
             <EvolutionChainPresenter model={reactiveModel} />
             <GamePresenter model={reactiveModel} />
+>>>>>>> origin/main
         </div>
     );
 }
