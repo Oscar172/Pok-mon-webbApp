@@ -37,6 +37,10 @@ export const model = {
         this.screen = "home";
     },
 
+    goToAuth() {
+    this.screen = "auth";
+    },
+
     /* Load daily puzzle 
         difficulty could be "normal" or "expert"
         devSeed for loading a daily puzzle based on other things than date

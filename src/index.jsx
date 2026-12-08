@@ -7,6 +7,7 @@ import { getEvolutionChainForPokemon } from "./service/pokemonService.js";
 import { EvolutionChainPresenter } from "./presenters/evolutionChainPresenter.jsx";
 import { HomePagePresenter } from "./presenters/homePagePresenter.jsx";
 import { HeaderPresenter } from "./presenters/headerPresenter.jsx";
+import { AuthPresenter } from "./presenters/authPresenter.jsx";
 
 import "./style.css";
 import PrimeVue from "primevue/config";
@@ -20,11 +21,16 @@ function App() {
     return (
         <div>
             <HeaderPresenter model={reactiveModel} />
-            <EvolutionChainPresenter model={reactiveModel} />
+
             {reactiveModel.screen === "home" && (
-                <HomePagePresenter model={reactiveModel} />
+                <div>
+                    <HomePagePresenter model={reactiveModel} />
+                    <EvolutionChainPresenter model={reactiveModel} />
+                </div>
             )}
-            
+            {reactiveModel.screen === "auth" && (
+                <AuthPresenter model={reactiveModel} />
+            )}
         </div>
     );
 }
