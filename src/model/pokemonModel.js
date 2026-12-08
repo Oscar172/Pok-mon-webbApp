@@ -22,14 +22,21 @@ export const model = {
     initialLives: 6, //antal liv vid starten av en spelomgång
     lives: 6, //antal återstående liv
     seed: null, //värdet som används för att skapa ett "spel"
+    difficulty: "normal",
+    savedGames: {},
 
-    difficulty: "normal", /* vald svårighetsgrad normal/expert */
-    savedGames: {}, /* sparade omgångar per svårighetsgrad */
-
-    /* Load daily puzzle */
-    loadDailyPuzzle(date, cardCount) {
-        const promise = getDailyPuzzle(date, cardCount);
+    /* Load daily puzzle 
+        difficulty could be "normal" or "expert"
+        devSeed for loading a daily puzzle based on other things than date
+        
+        ev call on this function daily, not by user choice. less API calls? or does the pictures and data be save on our server first?
+        
+        create a dev caller with devSeed */
+    loadDailyPuzzle(date, difficulty, generation, devSeed) {
+        const promise = getDailyPuzzle(date, difficulty, generation, devSeed);
         resolvePromise(promise, this.evolutionChainPromiseState);
+
+        // retrun set this.cards to = promise?
     },
 
     /* avslutar turen genom att tömma valda kort och låsa upp spelplanen */
