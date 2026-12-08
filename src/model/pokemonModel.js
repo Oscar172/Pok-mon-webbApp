@@ -2,6 +2,7 @@
 import { TEST_CARDS } from "./testCardsModel.js";
 import {resolvePromise} from "./resolvePromiseModel.js";
 import {getDailyPuzzle} from "../service/pokemonService.js"
+import { userFeature } from "../features/users/userModel.js";
 
 export const DIFFICULTIES = {
     normal: {cards: 9, bonus: 100},
@@ -29,18 +30,39 @@ export const model = {
     savedGames: {},
     generation: 1,
 
+    ...userFeature,
+
+    screen: "home",
+
+    goHome() {
+        this.screen = "home";
+    },
+
     /* Load daily puzzle 
         difficulty could be "normal" or "expert"
         devSeed for loading a daily puzzle based on other things than date
         
         ev call on this function daily, not by user choice. less API calls? or does the pictures and data be save on our server first?
         
-        create a dev caller with devSeed */
-    loadDailyPuzzle(date, difficulty, generation, devSeed) {
-        const promise = getDailyPuzzle(date, difficulty, generation, devSeed);
-        resolvePromise(promise, this.evolutionChainPromiseState);
+        need to create a dev caller with devSeed */
+    loadDailyPuzzle(date, difficulty = this.difficulty, generation = 1, devSeed) {
+        const activeSeed = devSeed ?? `${date}-${difficulty}`;
+        const modelRef = this;
 
-        // retrun set this.cards to = promise?
+        this.difficulty = difficulty;
+        this.cards = [];
+        this.restartGame(activeSeed);
+
+        function gotCardsACB(cards) {
+            modelRef.cards = cards;
+            return cards;
+        }
+
+        const promise = getDailyPuzzle(date, difficulty, generation, devSeed)
+            .then(gotCardsACB);
+
+        resolvePromise(promise, this.evolutionChainPromiseState);
+        return promise;
     },
 
     /* End the turn by clearing the selected cards and unlocking the board */
