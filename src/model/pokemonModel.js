@@ -1,5 +1,5 @@
 /* Reactive model */
-
+import { TEST_CARDS } from "./testCardsModel.js";
 import {resolvePromise} from "./resolvePromiseModel.js";
 import {getDailyPuzzle} from "../service/pokemonService.js"
 
@@ -268,7 +268,7 @@ export const model = {
             this.loadGame(savedGame);
         } else {
             /* if there is no saved game a new one is started */
-            this.cards = [];
+            this.cards = TEST_CARDS[difficulty]; // TEMPORARY, should be: this.cards = [];
             this.restartGame(null);
         }
     },

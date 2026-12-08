@@ -35,6 +35,8 @@ export function GameView(props) {
         );
     }
 
+    const gridColumns = props.difficulty === "expert" ? "grid-cols-4" : "grid-cols-3";
+    
     return (
         <div class="mx-auto max-w-xl p-4">
             <h2 class="text-xl font-bold">{props.difficulty.toUpperCase()}</h2>
@@ -47,7 +49,7 @@ export function GameView(props) {
             {props.mismatch && <p class="font-bold text-red-600">WRONG EVOLUTION!</p>}
             {props.gameStatus === "won" && <p class="font-bold text-green-600">You won!</p>}
             {props.gameStatus === "lost" && <p class="font-bold text-red-600">Game over!</p>}
-            <div class="mt-3 grid grid-cols-3 gap-3">
+            <div class={"mt-3 grid gap-3 " + gridColumns}>
                 {props.cards.map(renderCardCB)}
             </div>
         </div>

@@ -15,28 +15,8 @@ import { HeaderView } from "./views/HeaderView.jsx";
 
 const reactiveModel = reactive(model);
 
-/* TEMPORARY: test cards until getDailyPuzzle returns real cards */
-function testCard(id, name, familyId, familySize) {
-    return {
-        id: id,
-        name: name,
-        sprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`,
-        familyId: familyId,
-        familySize: familySize,
-    };
-}
-
-reactiveModel.cards = [
-    testCard(1, "bulbasaur", 1, 3),
-    testCard(4, "charmander", 2, 3),
-    testCard(16, "pidgey", 3, 3),
-    testCard(2, "ivysaur", 1, 3),
-    testCard(5, "charmeleon", 2, 3),
-    testCard(17, "pidgeotto", 3, 3),
-    testCard(3, "venusaur", 1, 3),
-    testCard(6, "charizard", 2, 3),
-    testCard(18, "pidgeot", 3, 3),
-];
+import { TEST_CARDS } from "./model/testCardsModel.js";
+reactiveModel.cards = TEST_CARDS[reactiveModel.difficulty]; // TEMPORARY
 
 resolvePromise(getEvolutionChainForPokemon("bulbasaur"), reactiveModel.evolutionChainPromiseState);
 
