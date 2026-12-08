@@ -20,10 +20,11 @@ function App() {
     return (
         <div>
             <HeaderPresenter model={reactiveModel} />
+            <EvolutionChainPresenter model={reactiveModel} />
             {reactiveModel.screen === "home" && (
                 <HomePagePresenter model={reactiveModel} />
             )}
-            <EvolutionChainPresenter model={reactiveModel} />
+            
         </div>
     );
 }
