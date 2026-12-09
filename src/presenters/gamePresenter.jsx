@@ -26,6 +26,7 @@ export function GamePresenter(props) {
         <GameView
             difficulty={model.difficulty}
             generation={model.generation}
+            mismatchQuote={model.mismatchQuote}
             cards={model.cards}
             flippedIds={model.flippedIds}
             matchedIds={model.matchedIds}

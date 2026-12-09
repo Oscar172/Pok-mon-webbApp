@@ -11,6 +11,36 @@ export const DIFFICULTIES = {
 
 export const NUMBER_OF_GENERATIONS = 9; /* how many generations do we want to rotate? */
 
+export const MISMATCH_QUOTES = [ /* add more funny quotes */
+    "Psyduck is confused... and so are you!",
+    "That's not how evolution works!",
+    "Even Magikarp knows those don't match!",
+    "Professor Oak shakes his head slowly.",
+    "A wild MISMATCH appeared!",
+    "Snorlax is blocking the right answer.",
+    "Your Pokédex says: not related.",
+    "Who's that Pokémon? ... It's Clefairy! F*!",
+    "Wait a second! Is this really right?!",
+    "Looks like Team Rocket's blasting off again!",
+    "A mistake is only a mistake if you don't learn from it.",
+    "Player's attack missed!",
+    "My brain is completely fried...",
+    "Something tells me we're way off track.",
+    "I'm a genius! ... Oh, wait.",
+    "Ditto tried to transform, but even it couldn't make those match.",
+    "Slowpoke is still processing that guess...",
+    "You threw a Pokéball, and it didn't even wobble.",
+    "Brock opens his eyes in shock at that guess.",
+    "Jigglypuff sang your brain to sleep.",
+    "Error 404: Evolution line not found.",
+    "Calling the Garbage Collector Crew, that guess is pure trash!",
+    "Memory leak detected! Calling the Garbodor Collector Crew...",
+    "Garbodor joined the Garbage Collector Crew just to remove that guess.",
+    "Not even the Garbage Collector Crew wants to claim that match!",
+    "Alert! Garbage Collector Crew needed on aisle Pokédex!",
+    
+];
+
 export const model = {
     evolutionChainPromiseState: {},
 
@@ -31,6 +61,7 @@ export const model = {
     difficulty: "normal",
     savedGames: {},
     generation: 1,
+    mismatchQuote: "",
 
     ...userFeature,
 
@@ -85,12 +116,21 @@ export const model = {
         }
     },
 
+    getRandomQuote() {
+        let quote = this.mismatchQuote;
+        while (quote === this.mismatchQuote) {
+            quote = MISMATCH_QUOTES[Math.floor(Math.random() * MISMATCH_QUOTES.length)];
+        }
+        return quote;
+    },
+
     /* Count the mistake immediately and leave the cards face up for one second */
     resolveMismatch() {
         if (this.gameStatus !== "playing" || this.mismatch) {
             return;
         }
         this.mismatch = true;
+        this.mismatchQuote = this.getRandomQuote();
         this.isBoardLocked = true;
         this.failedChecks = this.failedChecks + 1;
         this.lives = Math.max(0, this.lives - 1);

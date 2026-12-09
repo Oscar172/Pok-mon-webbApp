@@ -151,16 +151,13 @@ export function GameView(props) {
         return hearts;
     }
 
-    /* message above the cards, won, lost or wrong guess, otherwise nothing, change for pokemon quotes later */
+    /* message above the cards, won or lost, on wrong guess pokemon quote */
     function renderStatus() {
         if (props.gameStatus === "won") {
             return <p class="rounded-xl bg-ink px-6 py-3 text-center font-pixel tracking-widest text-poke-yellow">YOU WON!</p>;
         }
         if (props.gameStatus === "lost") {
             return <p class="rounded-xl bg-poke-red px-6 py-3 text-center font-pixel tracking-widest text-cream">GAME OVER!</p>;
-        }
-        if (props.mismatch) {
-            return <p class="rounded-xl bg-poke-red px-6 py-3 text-center font-pixel tracking-widest text-cream">WRONG EVOLUTION!</p>;
         }
         return null;
     }
@@ -217,9 +214,20 @@ export function GameView(props) {
 
                     {renderStatus()}
 
-                    {/* cards */}
-                    <div class={"grid w-full gap-3 sm:gap-4 " + gridColumns + " " + gridWidth}>
-                        {props.cards.map(renderCardCB)}
+                    {/* cards with the quote on top */}
+                    <div class={"relative w-full " + gridWidth}>
+                        <div class={"grid w-full gap-3 sm:gap-4 " + gridColumns}>
+                            {props.cards.map(renderCardCB)}
+                        </div>
+
+                        {/* quote shown in front of the cards on wrong guess */}
+                        {props.mismatch && (
+                            <div class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-4">
+                                <p class="max-w-sm rounded-xl border-4 border-ink bg-poke-red px-6 py-4 text-center font-pixel text-sm sm:text-base tracking-wide text-cream shadow-[0_6px_0_var(--color-ink)]">
+                                    {props.mismatchQuote}
+                                </p>
+                            </div>
+                        )}
                     </div>
                 </div>
 
