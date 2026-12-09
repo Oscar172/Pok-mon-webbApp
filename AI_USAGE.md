@@ -120,7 +120,7 @@ How is the loadDailyPuzzle affected by the finished getDailyPuzzle?
 Gemini corrected the earlier written function to work with the finished getDailyPuzzle.
 
 
-### 6. Claude identifying helper functions for saving a game
+### 8. Claude identifying helper functions for saving a game
 **Prompt:**
 Help me to identify if there are any helper functions that could be implemented to help with writing a function that saves a games information so that a user could go back to an uncompleted game without losing what they already played.
 
@@ -128,19 +128,44 @@ Help me to identify if there are any helper functions that could be implemented 
 Claude identified the helper functions needed to save and restore a game: getCurrentGame, which takes a snapshot of the current game, and loadGame, which loads a snapshot back into the model. It also suggested reusing our existing restartGame when there is no saved game. It pointed out that half-flipped cards and a locked board should not be saved, since they belong to the current turn. We used these helpers in chooseDifficulty.
 
 
-### 6. XX
-**Prompt:**
-[Insert prompt]
-
-**Contribution:**
-[Describe how AI contributed]
-### 7. ChatGPT generating a spinning pokéball as a loading.gif
+### 9. ChatGPT generating a spinning pokéball as a loading.gif
 **Propmt:**
 Create CSS for .loading-view and .loading-pokeball: center a spinning red-and-white Poké Ball with text underneath. Use a gradient, a pseudo-element for the center button, and a one-second rotation animation.
 
 **Contribution:**
 AI generated CSS for the loading view, including the Poké Ball design, centered layout, and spinning animation.
 
+
+### 10. Gemini, correcting and finishing firestoreModel.js
+**Prompt:**
+[The then code for firestoreModel.js]
+Help correct my code and point out any logical errors as well as the connection/imports from firebase. Clarify the authChangeState.
+
+**Contribution:**
+It pointed out savedGames type should be reset to {} and not null. Also proposed ?? instead of || to avoid valid falsy values are not overwritten.
+
+Explained authStateChangedACB thoroughly to student and wrote the code for it based on the student skeleton. Corrected the logic for logging in and out and discussed with the user how to achieve the aim.
+
+Proposed next steps for implementing persistance.
+
+
+### 11. Gemini, adapting firestoreModel.js
+**Prompt:**
+Okay, new decision. We're doing persistence for authenticated users only — no local storage. We want a feature where logged-in users keep their progress for today's game, but it becomes invalid/outdated the next day. We want the leaderboard data to be the same for both daily and all-time, just filtered differently. We also want to include seed and generation so we can filter by generation later on.
+
+We also want to be able to display a specific user's score and ranking on a separate row in a leaderboardView later on — how will that look in firestorePersistence? We renamed it to that from firebaseModel.
+
+**Contribution:**
+Proposed a filter for only returning todays game, so that there is no risk for receiving an old game. Produced code for leaderboard collection.
+
+Discussed and showed counterpoints when later asked about seed and generation potentially being unneeded since it can be derived from other stored data. Bug-searched existing code and found leftovers from non-authenticated user.
+
+### 11. XX
+**Prompt:**
+[Insert prompt]
+
+**Contribution:**
+[Describe how AI contributed]
 ### 8. Styling with Tailwind CSS
 
 ### Workflow
