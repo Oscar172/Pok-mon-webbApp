@@ -9,6 +9,8 @@ export const DIFFICULTIES = {
     expert: {cards: 12, bonus: 300},
 };
 
+export const NUMBER_OF_GENERATIONS = 9; /* how many generations do we want to rotate? */
+
 export const model = {
     evolutionChainPromiseState: {},
 
@@ -269,8 +271,20 @@ export const model = {
         if (this.hasSavedGame(this.difficulty)) {
             return;
         }
-        const today = new Date().toISOString().slice(0, 10); // testar 
+        const today = new Date().toISOString().slice(0, 10); // String to todays date/seed
+        this.generation = this.getTodaysGeneration();
         this.loadDailyPuzzle(today, this.difficulty, this.generation);
+    },
+
+    /* returns what generation is used for a given date, rotates daily */
+    getGenerationForDate(date) {
+        const dayNumber = Math.floor(new Date(date).getTime() / (1000 * 60 * 60 * 24));
+        return (dayNumber % NUMBER_OF_GENERATIONS) + 1;
+    },
+
+    getTodaysGeneration() {
+        const today = new Date().toISOString().slice(0, 10);
+        return this.getGenerationForDate(today);
     },
 
     /* if the player switches difficulty the current game is saved so that the player can
