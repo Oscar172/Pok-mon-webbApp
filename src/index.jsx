@@ -15,9 +15,6 @@ const reactiveModel = reactive(model);
 
 reactiveModel.initAuth();
 
-import { TEST_CARDS } from "./model/testCardsModel.js";
-reactiveModel.cards = TEST_CARDS[reactiveModel.difficulty]; // TEMPORARY
-
 function App() {
     return (
         <div>
