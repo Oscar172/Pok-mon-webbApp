@@ -146,6 +146,19 @@ It pointed out savedGames type should be reset to {} and not null. Also proposed
 
 Explained authStateChangedACB thoroughly to student and wrote the code for it based on the student skeleton. Corrected the logic for logging in and out and discussed with the user how to achieve the aim.
 
+Proposed next steps for implementing persistance.
+
+
+### 11. Gemini, adapting firestoreModel.js
+**Prompt:**
+Okay, new decision. We're doing persistence for authenticated users only — no local storage. We want a feature where logged-in users keep their progress for today's game, but it becomes invalid/outdated the next day. We want the leaderboard data to be the same for both daily and all-time, just filtered differently. We also want to include seed and generation so we can filter by generation later on.
+
+We also want to be able to display a specific user's score and ranking on a separate row in a leaderboardView later on — how will that look in firestorePersistence? We renamed it to that from firebaseModel.
+
+**Contribution:**
+Proposed a filter for only returning todays game, so that there is no risk for receiving an old game. Produced code for leaderboard collection.
+
+Discussed and showed counterpoints when later asked about seed and generation potentially being unneeded since it can be derived from other stored data. Bug-searched existing code and found leftovers from non-authenticated user.
 
 ### 11. XX
 **Prompt:**

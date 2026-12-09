@@ -23,16 +23,16 @@ function App(props) {
     }
     return (
         <div>
-            <HeaderPresenter model={reactiveModel} />
+            <HeaderPresenter model={props.model} />
 
-            {reactiveModel.screen === "home" && (
+            {props.model.screen === "home" && (
                 <div>
-                    <HomePagePresenter model={reactiveModel} />
-                    <GamePresenter model={reactiveModel} />
+                    <HomePagePresenter model={props.model} />
+                    <GamePresenter model={props.model} />
                 </div>
             )}
-            {reactiveModel.screen === "auth" && (
-                <AuthPresenter model={reactiveModel} />
+            {props.model.screen === "auth" && (
+                <AuthPresenter model={props.model} />
             )}
         </div>
     );
