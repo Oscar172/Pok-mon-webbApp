@@ -182,7 +182,14 @@ export function GameView(props) {
             )}
 
             {/* dark frame, same as on the home page */}
-            <div class="mx-auto max-w-5xl rounded-[2rem] bg-ink px-4 pt-4 pb-4 sm:px-8 sm:pt-8 shadow-[0_8px_0_var(--color-poke-red)]">
+            <div class="relative mx-auto max-w-5xl rounded-[2rem] bg-ink px-4 pt-4 pb-4 sm:px-8 sm:pt-8 shadow-[0_8px_0_var(--color-poke-red)]">
+                {/* quote shown on the top on wrong guess */}
+                {props.mismatch && (
+                    <p class="pointer-events-none absolute left-1/2 top-0 z-20 w-[90%] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border-4 border-cream bg-poke-red px-6 py-3 text-center font-pixel text-sm sm:text-base tracking-wide text-cream shadow-[0_6px_0_var(--color-ink)]">
+                        {props.mismatchQuote}
+                    </p>
+                )}
+
 
                 {/* light green 'screen' */}
                 <div class="flex flex-col items-center gap-5 sm:gap-6 rounded-2xl bg-screen px-4 py-6 sm:px-6 sm:py-10">
@@ -219,15 +226,6 @@ export function GameView(props) {
                         <div class={"grid w-full gap-3 sm:gap-4 " + gridColumns}>
                             {props.cards.map(renderCardCB)}
                         </div>
-
-                        {/* quote shown in front of the cards on wrong guess */}
-                        {props.mismatch && (
-                            <div class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-4">
-                                <p class="max-w-sm rounded-xl border-4 border-ink bg-poke-red px-6 py-4 text-center font-pixel text-sm sm:text-base tracking-wide text-cream shadow-[0_6px_0_var(--color-ink)]">
-                                    {props.mismatchQuote}
-                                </p>
-                            </div>
-                        )}
                     </div>
                 </div>
 
