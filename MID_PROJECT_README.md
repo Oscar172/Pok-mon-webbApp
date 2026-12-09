@@ -1,5 +1,7 @@
 # MID PROJECT REVIEW- POKEMON MEMORY EVOLUTION
 
+!!DONT FORGET TO SCROLL DOWN ON HOMEPAGE TO FIND GAME!!
+
 ## Minimum requirements
 
 ### that you have setup the basic framework code (e.g. the skeleton)
