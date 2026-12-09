@@ -140,3 +140,16 @@ Create CSS for .loading-view and .loading-pokeball: center a spinning red-and-wh
 
 **Contribution:**
 AI generated CSS for the loading view, including the Poké Ball design, centered layout, and spinning animation.
+
+### 8. Styling with Tailwind CSS
+
+### Workflow
+For the visual design of the application AI tools (Claude, ChatGPT and Gemini) has been used to help write Tailwind CSS classes.
+
+AI has only been used for styling, the class strings in our views and theme/color fonts in our CSS. The styling does not change any application logic.
+
+**Prompt:**
+In gameView a score box is shown, the text inside is too long and wraps around to a new line. What in the current classes can I change to make the box wider and/or prevent the text to wrap?
+
+**Contribution:**
+AI explained that the lives/score row used two equal columns (`sm:grid-cols-2`) and suggested `sm:grid-cols-[auto_1fr]` so that the score box gets the remaining space. AI also suggested `whitespace-nowrap` to prevent the text from wrapping around.
