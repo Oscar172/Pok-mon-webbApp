@@ -1,11 +1,13 @@
 /* bootstrapping */
 // TODO make a reactive model (application state), pass it as prop to the components used by App
-import { createApp, reactive } from "vue";
+import { createApp, reactive, watch } from "vue";
 import { model } from "./model/pokemonModel.js";
 import { HomePagePresenter } from "./presenters/homePagePresenter.jsx";
 import { GamePresenter } from "./presenters/gamePresenter.jsx";
 import { HeaderPresenter } from "./presenters/headerPresenter.jsx";
 import { AuthPresenter } from "./presenters/authPresenter.jsx";
+import { connectToPersistence } from "./model/firestorePersistence.js";
+import { LoadingPresenter } from "./presenters/loadingPresenter.jsx";
 
 import "./style.css";
 import PrimeVue from "primevue/config";
@@ -13,12 +15,12 @@ import Aura from "@primeuix/themes/aura";
 
 const reactiveModel = reactive(model);
 
-reactiveModel.initAuth();
+connectToPersistence(reactiveModel, watch);
 
-import { TEST_CARDS } from "./model/testCardsModel.js";
-reactiveModel.cards = TEST_CARDS[reactiveModel.difficulty]; // TEMPORARY
-
-function App() {
+function App(props) {
+    if(!props.model.ready){
+        return <LoadingPresenter model={props.model} />;
+    }
     return (
         <div>
             <HeaderPresenter model={reactiveModel} />
@@ -36,7 +38,9 @@ function App() {
     );
 }
 
-const app = createApp(App);
+const app = createApp(function render() {
+    return <App model={reactiveModel}/>;
+});
 
 app.use(PrimeVue, {
     theme: {
