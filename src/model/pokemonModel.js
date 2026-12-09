@@ -1,5 +1,5 @@
 /* Reactive model */
-import { TEST_CARDS } from "./testCardsModel.js";
+
 import {resolvePromise} from "./resolvePromiseModel.js";
 import {getDailyPuzzle} from "../service/pokemonService.js"
 import { userFeature } from "../features/users/userModel.js";
@@ -8,6 +8,39 @@ export const DIFFICULTIES = {
     normal: {cards: 9, bonus: 100},
     expert: {cards: 12, bonus: 300},
 };
+
+export const NUMBER_OF_GENERATIONS = 9; /* how many generations do we want to rotate? */
+/* kan fixa detta senare generation.generationId getGenerationConfig check vilka genreationer vi har*/
+
+export const MISMATCH_QUOTES = [ /* add more funny quotes */
+    "Psyduck is confused... and so are you!",
+    "That's not how evolution works!",
+    "Even Magikarp knows those don't match!",
+    "Professor Oak shakes his head slowly.",
+    "A wild MISMATCH appeared!",
+    "Snorlax is blocking the right answer.",
+    "Your Pokédex says: not related.",
+    "Who's that Pokémon? ... It's Clefairy! F*!",
+    "Wait a second! Is this really right?!",
+    "Looks like Team Rocket's blasting off again!",
+    "A mistake is only a mistake if you don't learn from it.",
+    "Player's attack missed!",
+    "My brain is completely fried...",
+    "Something tells me we're way off track.",
+    "I'm a genius! ... Oh, wait.",
+    "Ditto tried to transform, but even it couldn't make those match.",
+    "Slowpoke is still processing that guess...",
+    "You threw a Pokéball, and it didn't even wobble.",
+    "Brock opens his eyes in shock at that guess.",
+    "Jigglypuff sang your brain to sleep.",
+    "Error 404: Evolution line not found.",
+    "Calling the Garbage Collector Crew, that guess is pure trash!",
+    "Memory leak detected! Calling the Garbodor Collector Crew...",
+    "Garbodor joined the Garbage Collector Crew just to remove that guess.",
+    "Not even the Garbage Collector Crew wants to claim that match!",
+    "Alert! Garbage Collector Crew needed on aisle Pokédex!",
+
+];
 
 export const model = {
     evolutionChainPromiseState: {},
@@ -29,6 +62,7 @@ export const model = {
     difficulty: "normal",
     savedGames: {},
     generation: 1,
+    mismatchQuote: "",
 
     ...userFeature,
 
@@ -83,12 +117,23 @@ export const model = {
         }
     },
 
+    /* returns a random quote that is shown when user guesses wrong. Makes sure it's never
+       same quote two times in a row.  */
+    getRandomQuote() {
+        let quote = this.mismatchQuote;
+        while (quote === this.mismatchQuote) {
+            quote = MISMATCH_QUOTES[Math.floor(Math.random() * MISMATCH_QUOTES.length)];
+        }
+        return quote;
+    },
+
     /* Count the mistake immediately and leave the cards face up for one second */
     resolveMismatch() {
         if (this.gameStatus !== "playing" || this.mismatch) {
             return;
         }
         this.mismatch = true;
+        this.mismatchQuote = this.getRandomQuote();
         this.isBoardLocked = true;
         this.failedChecks = this.failedChecks + 1;
         this.lives = Math.max(0, this.lives - 1);
@@ -108,6 +153,7 @@ export const model = {
         return basePoints + (isBoardSolved ? finishBonus : 0);
     },
 
+    /* calculates the max score per difficulty */
     maxScore() {
         return DIFFICULTIES[this.difficulty].cards * 100;
     },
@@ -265,6 +311,26 @@ export const model = {
     },
 
     /* add a function startGame() */
+    startGame() {
+        if (this.hasSavedGame(this.difficulty)) {
+            return;
+        }
+        const today = new Date().toISOString().slice(0, 10); // String to todays date/seed
+        this.generation = this.getTodaysGeneration();
+        this.loadDailyPuzzle(today, this.difficulty, this.generation);
+    },
+
+    /* returns what generation is used for a given date, rotates daily */
+    getGenerationForDate(date) {
+        const dayNumber = Math.floor(new Date(date).getTime() / (1000 * 60 * 60 * 24));
+        return (dayNumber % NUMBER_OF_GENERATIONS) + 1;
+    },
+
+    /* returns todays generation, used by home page */
+    getTodaysGeneration() {
+        const today = new Date().toISOString().slice(0, 10);
+        return this.getGenerationForDate(today);
+    },
 
     /* if the player switches difficulty the current game is saved so that the player can
        go back to any difficulty without having finished a game */
@@ -294,7 +360,7 @@ export const model = {
             this.loadGame(savedGame);
         } else {
             /* if there is no saved game a new one is started */
-            this.cards = TEST_CARDS[difficulty]; // TEMPORARY, should be: this.cards = [];
+            this.cards = [];
             this.restartGame(null);
         }
     },

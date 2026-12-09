@@ -50,7 +50,7 @@ export function HomePageView(props) {
 
                     <div class="flex items-center gap-4 rounded-xl bg-ink px-6 py-3">
                         <span class="text-sm font-medium text-cream">Today's Generation:</span>
-                        <span class="font-pixel text-lg text-poke-yellow">GEN I</span>
+                        <span class="font-pixel text-lg text-poke-yellow">GEN {props.generation}</span>
                     </div>
 
                     <div class="flex w-full max-w-md flex-col gap-4 sm:w-auto sm:max-w-none sm:flex-row">

@@ -8,7 +8,7 @@ export function HomePagePresenter(props) {
     }
 
     function startACB() {
-        model.startGame(); // startGame() needs to be added in model
+        model.startGame(); 
     }
 
     return (
@@ -17,6 +17,7 @@ export function HomePagePresenter(props) {
             hasStarted={model.hasSavedGame(model.difficulty)}
             onSelectDifficulty={selectDifficultyACB}
             onStart={startACB}
+            generation={model.getTodaysGeneration()}
         />
     );
 }

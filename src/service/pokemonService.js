@@ -49,7 +49,7 @@ export function getEvolutionChainForPokemon(idOrName, maxId = Infinity) {
 
 /* Config for the decided generation
 more generations can be added as a case her or custom options */
-function getGenerationConfig(generation) {
+export function getGenerationConfig(generation) {
     switch (generation) {
         /* generationId: 1, which generation the API should get */
         /* maxID, the highest Pokémon species ID for the generation, 
