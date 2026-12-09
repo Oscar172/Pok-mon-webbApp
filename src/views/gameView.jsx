@@ -195,22 +195,22 @@ export function GameView(props) {
                         <span class="rounded-lg border-4 border-ink bg-poke-yellow px-3 py-1 font-pixel text-sm tracking-widest">
                             {props.difficulty.toUpperCase()}
                         </span>
-                        <span class="text-sm font-medium">Daily puzzle · Gen {props.generation}</span> {/* Kanske ta bort */}
+                        <span class="text-sm font-medium">Daily puzzle · Gen {props.generation}</span>
                     </div>
 
                     {/* lives and score */}
-                    <div class={"grid w-full grid-cols-1 gap-3 sm:grid-cols-2 " + gridWidth}>
+                    <div class={"grid w-full grid-cols-1 gap-3 sm:grid-cols-[auto_1fr] " + gridWidth}>
                         <div class="flex items-center gap-3 rounded-xl border-4 border-ink bg-cream px-4 py-2">
                             <span class="font-pixel text-xs tracking-widest">LIVES</span>
                             <div class="flex gap-1">{renderHearts()}</div>
                         </div>
-                        <div class="flex items-center justify-between rounded-xl bg-ink px-4 py-2 text-cream">
+                        <div class="flex items-center justify-between gap-3 rounded-xl bg-ink px-4 py-2 text-cream">
                             <span class="font-pixel text-xs tracking-widest">SCORE</span>
                             {/* current score / max score + bonus for solving the whole board */}
-                            <span class="font-pixel">
+                            <span class="font-pixel whitespace-nowrap">
                                 <span class="text-lg sm:text-xl text-poke-yellow">{props.score}</span>
                                 <span class="text-xs"> / {props.maxScore} </span>
-                                <span class="text-xs text-poke-yellow">+{props.bonus} BONUS</span>
+                                <div class="text-xs text-poke-yellow">+{props.bonus} FINISH BONUS</div>
                             </span>
                         </div>
                     </div>
