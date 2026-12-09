@@ -6,7 +6,7 @@ import { HomePagePresenter } from "./presenters/homePagePresenter.jsx";
 import { GamePresenter } from "./presenters/gamePresenter.jsx";
 import { HeaderPresenter } from "./presenters/headerPresenter.jsx";
 import { AuthPresenter } from "./presenters/authPresenter.jsx";
-import { connectToPersistence } from "./model/firestorePersistence.js";
+import { connectToPersistence } from "./persistence/firestorePersistence.js";
 import { LoadingPresenter } from "./presenters/loadingPresenter.jsx";
 
 import "./style.css";
