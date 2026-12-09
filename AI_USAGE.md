@@ -149,7 +149,14 @@ For the visual design of the application AI tools (Claude, ChatGPT and Gemini) h
 AI has only been used for styling, the class strings in our views and theme/color fonts in our CSS. The styling does not change any application logic.
 
 **Prompt:**
-In gameView a score box is shown, the text inside is too long and wraps around to a new line. What in the current classes can I change to make the box wider and/or prevent the text to wrap?
+Example: In gameView a score box is shown, the text inside is too long and wraps around to a new line. What in the current classes can I change to make the box wider and/or prevent the text to wrap?
 
 **Contribution:**
-AI explained that the lives/score row used two equal columns (`sm:grid-cols-2`) and suggested `sm:grid-cols-[auto_1fr]` so that the score box gets the remaining space. AI also suggested `whitespace-nowrap` to prevent the text from wrapping around.
+Example: AI explained that the lives/score row used two equal columns (`sm:grid-cols-2`) and suggested `sm:grid-cols-[auto_1fr]` so that the score box gets the remaining space. AI also suggested `whitespace-nowrap` to prevent the text from wrapping around.
+
+### 9. Claude generated wrong guess quotes
+**Prompt:**
+We are a project group named Garbage Collector Crew. We are building a pokémon puzzle and want to have some funny quotes pop up when a user guesses wrong. Help us come up with some funny pokemon based quotes that we could use. 
+
+**Contribution:**
+Claude suggested a list of short, Pokémon-themed quotes to show when the player guesses wrong, for example "Psyduck is confused... and so are you!", "Even Magikarp knows those don't match!" and "A wild MISMATCH appeared!". The quotes were written in a Pokémon style rather than copied from the games or the anime. We chose the ones we liked, added some of our own, and hardcoded them in `MISMATCH_QUOTES` in `pokemonModel.js`.

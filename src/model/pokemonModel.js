@@ -10,6 +10,7 @@ export const DIFFICULTIES = {
 };
 
 export const NUMBER_OF_GENERATIONS = 9; /* how many generations do we want to rotate? */
+/* kan fixa detta senare generation.generationId getGenerationConfig check vilka genreationer vi har*/
 
 export const MISMATCH_QUOTES = [ /* add more funny quotes */
     "Psyduck is confused... and so are you!",
@@ -38,7 +39,7 @@ export const MISMATCH_QUOTES = [ /* add more funny quotes */
     "Garbodor joined the Garbage Collector Crew just to remove that guess.",
     "Not even the Garbage Collector Crew wants to claim that match!",
     "Alert! Garbage Collector Crew needed on aisle Pokédex!",
-    
+
 ];
 
 export const model = {
@@ -116,6 +117,8 @@ export const model = {
         }
     },
 
+    /* returns a random quote that is shown when user guesses wrong. Makes sure it's never
+       same quote two times in a row.  */
     getRandomQuote() {
         let quote = this.mismatchQuote;
         while (quote === this.mismatchQuote) {
@@ -150,6 +153,7 @@ export const model = {
         return basePoints + (isBoardSolved ? finishBonus : 0);
     },
 
+    /* calculates the max score per difficulty */
     maxScore() {
         return DIFFICULTIES[this.difficulty].cards * 100;
     },
@@ -322,6 +326,7 @@ export const model = {
         return (dayNumber % NUMBER_OF_GENERATIONS) + 1;
     },
 
+    /* returns todays generation, used by home page */
     getTodaysGeneration() {
         const today = new Date().toISOString().slice(0, 10);
         return this.getGenerationForDate(today);
