@@ -13,6 +13,8 @@ import Aura from "@primeuix/themes/aura";
 
 const reactiveModel = reactive(model);
 
+reactiveModel.initAuth();
+
 function App() {
     return (
         <div>
