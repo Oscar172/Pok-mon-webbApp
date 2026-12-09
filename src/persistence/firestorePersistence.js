@@ -42,7 +42,6 @@ export function connectToPersistence(model, watchFunction){
             model.seed,
             model.savedGames,
             model.matchedIds,
-            model.generation
         ];
     }
 
@@ -72,8 +71,6 @@ export function connectToPersistence(model, watchFunction){
         model.ready = true;
     };
 
-    //for testing below
-    getDoc(getUserDoc()).then(getDocSideEffectACB).catch(catchErrorACB());
 
     function getDocSideEffectACB(snapshot){ //snapshot parameter
         const dataFromCloud= snapshot.data();
