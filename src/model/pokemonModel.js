@@ -310,13 +310,15 @@ export const model = {
         return hasProgress && game.gameStatus === "playing";
     },
 
-    /* add a function startGame() */
+    /* a function startGame() */
     startGame() {
+        this.screen = "game";
+
         if (this.hasSavedGame(this.difficulty)) {
             return;
         }
         const today = new Date().toISOString().slice(0, 10); // String to todays date/seed
-        this.generation = this.getTodaysGeneration();
+        this.generation = 1; //this.getTodaysGeneration();
         this.loadDailyPuzzle(today, this.difficulty, this.generation);
     },
 

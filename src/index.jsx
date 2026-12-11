@@ -26,10 +26,10 @@ function App(props) {
             <HeaderPresenter model={props.model} />
 
             {props.model.screen === "home" && (
-                <div>
                     <HomePagePresenter model={props.model} />
-                    <GamePresenter model={props.model} />
-                </div>
+            )}
+            {props.model.screen === "game" && (
+                <GamePresenter model={props.model} />
             )}
             {props.model.screen === "auth" && (
                 <AuthPresenter model={props.model} />

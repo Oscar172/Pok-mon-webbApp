@@ -52,11 +52,18 @@ export function connectToPersistence(model, watchFunction){
         if(!model.ready || !model.userId){
             return;
         }
+
+        /* Updates savedGames in a way to avoid conflicts with currentGame
+        The difficulty level becomes the key, IE one row (savedGame) per difficulty */
+        const updatedSavedGames = {
+            ...model.savedGames,
+            [model.difficulty]: model.getCurrentGame(),
+        };
+
         /* What is saved*/
         const dataForCloud={
             difficulty: model.difficulty,
-            savedGames: model.savedGames,
-            currentGame: model.getCurrentGame(),
+            savedGames: updatedSavedGames,
         };
 
         setDoc(getUserDoc(), dataForCloud, { merge:true }).catch(console.error);
@@ -77,23 +84,26 @@ export function connectToPersistence(model, watchFunction){
         /* keeps latest difficulty choice, even if accessed the day after */
         model.difficulty = dataFromCloud?.difficulty ?? "normal";
 
-        /* Check if the savedGames are from today */
+        
         const cloudSavedGames = dataFromCloud?.savedGames ?? {};
 
+        /* Check if the savedGames are from today */
         /* Empty first parameter is an unused parameter from Object.entries */
         function isTodayEntryCB([, game]) {
             return isFromToday(game);
         }
 
+        /* Filters the savedGames for today results*/
         model.savedGames = Object.fromEntries(
             Object.entries(cloudSavedGames).filter(isTodayEntryCB)
         );
 
-        /* Only load currentGame if its from today to avoid loading an earlier seed */
-        if (isFromToday(dataFromCloud?.currentGame)) {
-            model.loadGame(dataFromCloud.currentGame);
-        } 
-        else {
+       const activeGame = model.savedGames[model.difficulty];
+
+        /* Loads activeGame if it exists, otherwise restarts */
+        if (activeGame) {
+            model.loadGame(activeGame);
+        } else {
             model.cards = [];
             model.restartGame(null);
         }
